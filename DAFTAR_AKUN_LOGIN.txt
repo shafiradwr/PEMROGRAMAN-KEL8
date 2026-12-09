@@ -1,0 +1,64 @@
+========================================================================
+DAFTAR AKUN LOGIN PORTAL AKADEMIK
+SMP NEGERI 2 HARAPAN BANGSA
+06TPLP001_PEMEROGRAMAN_KELOMPOK 8
+========================================================================
+
+Cara Menjalankan:
+1. Ekstrak folder ini lalu buka di VS Code.
+2. Jalankan file index.html atau login.html menggunakan ekstensi Live Server.
+3. Gunakan salah satu akun di bawah ini untuk masuk ke Portal Akademik.
+
+------------------------------------------------------------------------
+1. AKUN ADMIN
+------------------------------------------------------------------------
+Username : admin
+Password : 123456
+Akses    : Dashboard Admin (kelola guru, kelas, mapel, jadwal, peserta
+           ekstrakurikuler, PPDB, laporan & filter data, tambah akun)
+
+------------------------------------------------------------------------
+2. AKUN GURU / WALI KELAS / PEMBINA (Password semua akun: 123456)
+------------------------------------------------------------------------
+No | Username        | Password | Nama                  | NIP                | Penugasan
+1  | wali.vii.a      | 123456   | Rina Marlina, S.Pd.   | 198306202009022001 | Wali VII-A + Guru PJOK + Pembina Pramuka
+2  | wali.vii.b      | 123456   | Ahmad Fauzan, S.Pd.   | 198501012010011001 | Wali VII-B + Guru PAI
+3  | guru.ipa        | 123456   | Dewi Kartika, S.Pd.   | 198203152008012003 | Guru IPA
+4  | guru.matematika | 123456   | Budi Santoso, M.Pd.   | 197908222005011002 | Guru Matematika
+5  | guru.indonesia  | 123456   | Siti Rahmawati, S.Pd. | 198811042011012004 | Guru Bahasa Indonesia
+6  | guru.inggris    | 123456   | Eko Prasetyo, S.Pd.   | 199004122015031005 | Guru Bahasa Inggris + Pembina English Club
+7  | pembina.rohis   | 123456   | Fajar Nugraha, S.Pd.  | 199112122016011006 | Pembina Rohis
+8  | pembina.musik   | 123456   | Alya Putri Maharani, S.Sn. | 200703102026012008 | Pembina Seni Musik (tendik usia 19 th, lahir 2007-03-10)
+
+Catatan: Guru juga dapat login menggunakan NIP masing-masing.
+
+------------------------------------------------------------------------
+3. AKUN SISWA (Login memakai NISN | Password semua akun: 123456)
+------------------------------------------------------------------------
+No | NISN (Username) | Password | Nama Lengkap           | Kelas | Gender    | Tgl Lahir
+1  | 0091234561      | 123456   | Bagas Prasetyo         | VII-A | Laki-laki | 2013-05-12
+2  | 0091234562      | 123456   | Citra Ayu Lestari      | VII-A | Perempuan | 2013-08-24
+3  | 0091234563      | 123456   | Doni Setiawan          | VII-A | Laki-laki | 2013-11-03
+4  | 0091234564      | 123456   | Eka Putri Wulandari    | VII-A | Perempuan | 2014-02-17
+5  | 0091234565      | 123456   | Farhan Maulana         | VII-A | Laki-laki | 2013-09-29
+6  | 0091234571      | 123456   | Muhammad Rizky Pratama | VII-A | Laki-laki | 2013-07-14
+7  | 0091234572      | 123456   | Nadia Kusuma Putri     | VII-A | Perempuan | 2014-01-22
+8  | 0091234566      | 123456   | Gita Ramadhani         | VII-B | Perempuan | 2013-06-08
+9  | 0091234567      | 123456   | Hendra Wijaya          | VII-B | Laki-laki | 2013-04-19
+10 | 0091234568      | 123456   | Indah Permata          | VII-B | Perempuan | 2014-03-11
+11 | 0091234569      | 123456   | Joko Susilo            | VII-B | Laki-laki | 2013-10-25
+12 | 0091234570      | 123456   | Kartika Sari           | VII-B | Perempuan | 2014-01-09
+13 | 0091234573      | 123456   | Rafi Alfarizi          | VII-B | Laki-laki | 2013-12-05
+14 | 0091234574      | 123456   | Zahra Aulia Rahman     | VII-B | Perempuan | 2014-04-18
+
+Catatan: Alias "siswa" juga dapat digunakan untuk login cepat ke akun
+         Bagas Prasetyo (0091234561) dengan password 123456.
+
+------------------------------------------------------------------------
+ANGGOTA KELOMPOK 8
+------------------------------------------------------------------------
+No | Nama                    | NIM (12 digit)
+1  | Kalam Maullah           | [Isi 12 digit NIM]
+2  | Shafira Dwi Rahmadani   | [Isi 12 digit NIM]
+3  | Muhammad Fadly Zulkifly | [Isi 12 digit NIM]
+========================================================================

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulir Pendaftaran Online PPDB 2027/2028 — SMP Negeri 2 Harapan Bangsa</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar navbar-expand-lg site-navbar fixed-top" id="mainNavbar">
+  <div class="container-xxl">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <span class="brand-mark">HB</span>
+      <span>
+        SMP Negeri 2 Harapan Bangsa
+        <small>Terakreditasi A &middot; Kabupaten Harapan Makmur</small>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMain">
+      <ul class="navbar-nav align-items-lg-center gap-lg-1 gap-xl-2">
+        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="profil.html">Profil SMP</a></li>
+        <li class="nav-item"><a class="nav-link" href="kurikulum.html">Kurikulum K13</a></li>
+        <li class="nav-item"><a class="nav-link" href="guru.html">Guru</a></li>
+        <li class="nav-item"><a class="nav-link" href="mapel.html">Mata Pelajaran</a></li>
+        <li class="nav-item"><a class="nav-link active" href="ppdb.html">Informasi PPDB</a></li>
+        <li class="nav-item"><a class="nav-link" href="berita.html">Berita</a></li>
+        <li class="nav-item ms-lg-2 ms-xl-3 my-2 my-lg-0">
+          <a href="login.html" class="btn btn-gold btn-sm px-3 py-2 text-nowrap"><i class="bi bi-box-arrow-in-right me-1"></i>Login Portal</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== PAGE HEADER ===================== -->
+<header class="page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house-door me-1"></i>Beranda</a></li>
+        <li class="breadcrumb-item"><a href="ppdb.html">Informasi PPDB</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Pendaftaran Online</li>
+      </ol>
+    </nav>
+    <h1 class="fw-semibold"><i class="bi bi-pencil-square me-2 text-gold"></i>Formulir Pendaftaran Online</h1>
+    <p class="lead text-white-50 mb-0">Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran 2027/2028.</p>
+  </div>
+</header>
+
+<!-- ===================== FORM SECTION ===================== -->
+<section class="section-pad">
+  <div class="container" style="max-width: 900px;">
+
+    <!-- STEP WIZARD INDICATOR -->
+    <div class="step-wizard" id="stepWizard">
+      <div class="step-wizard-item active" id="wizardStep1">
+        <div class="step-wizard-step">1</div>
+        <div class="step-wizard-label">Data Siswa</div>
+      </div>
+      <div class="step-wizard-item" id="wizardStep2">
+        <div class="step-wizard-step">2</div>
+        <div class="step-wizard-label">Data Orang Tua</div>
+      </div>
+      <div class="step-wizard-item" id="wizardStep3">
+        <div class="step-wizard-step">3</div>
+        <div class="step-wizard-label">Unggah Berkas</div>
+      </div>
+      <div class="step-wizard-item" id="wizardStep4">
+        <div class="step-wizard-step">4</div>
+        <div class="step-wizard-label">Bukti Pendaftaran</div>
+      </div>
+    </div>
+
+    <!-- MAIN FORM CONTAINER -->
+    <div class="card border-0 shadow-sm p-4 p-md-5 rounded-4 bg-white" id="registrationCardContainer">
+      <form id="ppdbForm" onsubmit="event.preventDefault();">
+        
+        <!-- STEP 1: DATA SISWA -->
+        <div class="form-step-content" id="stepContent1">
+          <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom">
+            <div class="subject-icon mb-0" style="width:44px;height:44px;"><i class="bi bi-person-vcard"></i></div>
+            <div>
+              <h4 class="h5 fw-bold text-navy mb-0">Langkah 1: Identitas Calon Peserta Didik</h4>
+              <small class="text-secondary">Isi data pribadi calon siswa sesuai dengan Akta Kelahiran dan Rapor SD.</small>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">NISN (Nomor Induk Siswa Nasional) <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="nisn" placeholder="Contoh: 0091234567" maxlength="10" required>
+              <div class="form-text">Harus 10 digit angka sesuai data Dapodik SD.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Nama Lengkap Siswa <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="namaLengkap" placeholder="Masukkan nama lengkap siswa" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Tempat Lahir <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="tempatLahir" placeholder="Kota / Kabupaten kelahiran" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Tanggal Lahir <span class="text-danger">*</span></label>
+              <input type="date" class="form-control" id="tglLahir" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Jenis Kelamin <span class="text-danger">*</span></label>
+              <select class="form-select" id="jenisKelamin" required>
+                <option value="">-- Pilih Jenis Kelamin --</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Agama <span class="text-danger">*</span></label>
+              <select class="form-select" id="agama" required>
+                <option value="Islam" selected>Islam</option>
+                <option value="Kristen">Kristen</option>
+                <option value="Katolik">Katolik</option>
+                <option value="Hindu">Hindu</option>
+                <option value="Buddha">Buddha</option>
+                <option value="Khonghucu">Khonghucu</option>
+              </select>
+            </div>
+            <div class="col-md-12">
+              <label class="form-label fw-semibold">Asal Sekolah (SD/MI Sederajat) <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="asalSekolah" placeholder="Contoh: SDN 1 Harapan Makmur" required>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+            <button type="button" class="btn btn-navy px-4 fw-semibold" onclick="nextStep(2)">Lanjut: Data Orang Tua <i class="bi bi-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+
+        <!-- STEP 2: DATA ORANG TUA / WALI -->
+        <div class="form-step-content d-none" id="stepContent2">
+          <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom">
+            <div class="subject-icon mb-0" style="width:44px;height:44px;"><i class="bi bi-people"></i></div>
+            <div>
+              <h4 class="h5 fw-bold text-navy mb-0">Langkah 2: Data Orang Tua / Wali Murid</h4>
+              <small class="text-secondary">Isi data identitas orang tua atau wali penanggung jawab siswa.</small>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Nama Ayah Kandung / Wali <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="namaAyah" placeholder="Nama ayah / wali murid" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Pekerjaan Ayah / Wali <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="pekerjaanAyah" placeholder="PNS / Swasta / Wiraswasta" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Nama Ibu Kandung <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="namaIbu" placeholder="Nama ibu kandung" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Pekerjaan Ibu</label>
+              <input type="text" class="form-control" id="pekerjaanIbu" placeholder="Ibu Rumah Tangga / Swasta">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">No. HP / WhatsApp (Aktif) <span class="text-danger">*</span></label>
+              <input type="tel" class="form-control" id="noHp" placeholder="Contoh: 081234567890" required>
+              <div class="form-text">Pemberitahuan hasil seleksi akan dikirim via WA / SMS.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Alamat Email</label>
+              <input type="email" class="form-control" id="email" placeholder="email@domain.com">
+            </div>
+            <div class="col-md-12">
+              <label class="form-label fw-semibold">Alamat Rumah Lengkap <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="alamatRumah" rows="3" placeholder="Jl. Raya No..., RT/RW, Desa/Kelurahan, Kecamatan, Kabupaten" required></textarea>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+            <button type="button" class="btn btn-outline-secondary px-4 fw-semibold" onclick="prevStep(1)"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
+            <button type="button" class="btn btn-navy px-4 fw-semibold" onclick="nextStep(3)">Lanjut: Unggah Berkas <i class="bi bi-arrow-right ms-1"></i></button>
+          </div>
+        </div>
+
+        <!-- STEP 3: UNGGAH BERKAS -->
+        <div class="form-step-content d-none" id="stepContent3">
+          <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom">
+            <div class="subject-icon mb-0" style="width:44px;height:44px;"><i class="bi bi-file-earmark-arrow-up"></i></div>
+            <div>
+              <h4 class="h5 fw-bold text-navy mb-0">Langkah 3: Unggah Berkas Persyaratan</h4>
+              <small class="text-secondary">Unggah dokumen pindaian (PDF/JPG/PNG max 2MB per berkas).</small>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="upload-box" onclick="document.getElementById('fileAkta').click();">
+                <i class="bi bi-file-earmark-person"></i>
+                <h6 class="fw-bold mt-2 mb-1">Fotokopi Akta Kelahiran</h6>
+                <p class="text-secondary small mb-2" id="labelAkta">Klik untuk memilih file PDF / JPG</p>
+                <input type="file" id="fileAkta" accept=".pdf,.jpg,.png" class="d-none" onchange="updateFileLabel('fileAkta', 'labelAkta')">
+                <span class="badge bg-light text-dark border">Format: PDF/JPG</span>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="upload-box" onclick="document.getElementById('fileKk').click();">
+                <i class="bi bi-card-heading"></i>
+                <h6 class="fw-bold mt-2 mb-1">Fotokopi Kartu Keluarga (KK)</h6>
+                <p class="text-secondary small mb-2" id="labelKk">Klik untuk memilih file PDF / JPG</p>
+                <input type="file" id="fileKk" accept=".pdf,.jpg,.png" class="d-none" onchange="updateFileLabel('fileKk', 'labelKk')">
+                <span class="badge bg-light text-dark border">Format: PDF/JPG</span>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="upload-box" onclick="document.getElementById('fileIjazah').click();">
+                <i class="bi bi-award"></i>
+                <h6 class="fw-bold mt-2 mb-1">Fotokopi SKL / Ijazah SD</h6>
+                <p class="text-secondary small mb-2" id="labelIjazah">Klik untuk memilih file PDF / JPG</p>
+                <input type="file" id="fileIjazah" accept=".pdf,.jpg,.png" class="d-none" onchange="updateFileLabel('fileIjazah', 'labelIjazah')">
+                <span class="badge bg-light text-dark border">Format: PDF/JPG</span>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="upload-box" onclick="document.getElementById('fileFoto').click();">
+                <i class="bi bi-image"></i>
+                <h6 class="fw-bold mt-2 mb-1">Pas Foto 3x4 Berwarna</h6>
+                <p class="text-secondary small mb-2" id="labelFoto">Klik untuk memilih file JPG / PNG</p>
+                <input type="file" id="fileFoto" accept=".jpg,.png" class="d-none" onchange="updateFileLabel('fileFoto', 'labelFoto')">
+                <span class="badge bg-light text-dark border">Format: JPG/PNG</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-check mt-4 p-3 bg-light rounded border">
+            <input class="form-check-input" type="checkbox" id="checkPernyataan" required>
+            <label class="form-check-label small text-secondary" for="checkPernyataan">
+              Saya menyatakan bahwa seluruh data dan berkas yang diisikan adalah benar dan sah. Apabila ditemukan ketidaksesuaian data, saya bersedia mematuhi ketentuan panitia PPDB.
+            </label>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4 pt-3 border-top">
+            <button type="button" class="btn btn-outline-secondary px-4 fw-semibold" onclick="prevStep(2)"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
+            <button type="button" class="btn btn-gold btn-lg px-5 fw-bold" onclick="submitRegistration()"><i class="bi bi-send-check me-2"></i>Kirim Pendaftaran Online</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: KARTU BUKTI PENDAFTARAN -->
+        <div class="form-step-content d-none" id="stepContent4">
+          <div class="text-center mb-4">
+            <div class="registration-stamp">VERIFIKASI AWAL</div>
+            <i class="bi bi-check-circle-fill text-success" style="font-size: 3.5rem;"></i>
+            <h3 class="fw-bold text-navy mt-2">Pendaftaran Online Berhasil!</h3>
+            <p class="text-secondary">Simpan dan cetak Kartu Bukti Pendaftaran PPDB ini sebagai bukti verifikasi berkas.</p>
+          </div>
+
+          <!-- KARTU BUKTI CETAK -->
+          <div class="registration-card mb-4" id="printableRegistrationCard">
+            <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+              <div class="d-flex align-items-center gap-3">
+                <span class="brand-mark">HB</span>
+                <div>
+                  <h5 class="fw-bold text-navy mb-0">SMP NEGERI 2 HARAPAN BANGSA</h5>
+                  <small class="text-muted">PANITIA PENERIMAAN PESERTA DIDIK BARU (PPDB) 2027/2028</small>
+                </div>
+              </div>
+              <div class="text-end">
+                <small class="text-muted d-block">No. Registrasi:</small>
+                <strong class="text-gold fs-5" id="resNoReg">PPDB-2027-08492</strong>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <small class="text-muted d-block">Nama Lengkap Siswa:</small>
+                <strong class="text-navy fs-6" id="resNama">-</strong>
+              </div>
+              <div class="col-md-6">
+                <small class="text-muted d-block">NISN:</small>
+                <strong class="text-navy fs-6" id="resNisn">-</strong>
+              </div>
+              <div class="col-md-6">
+                <small class="text-muted d-block">TTL / Jenis Kelamin:</small>
+                <span class="text-dark fw-semibold" id="resTtl">-</span>
+              </div>
+              <div class="col-md-6">
+                <small class="text-muted d-block">Asal Sekolah SD:</small>
+                <span class="text-dark fw-semibold" id="resAsalSekolah">-</span>
+              </div>
+              <div class="col-md-6">
+                <small class="text-muted d-block">Nama Orang Tua / Wali:</small>
+                <span class="text-dark fw-semibold" id="resOrangTua">-</span>
+              </div>
+              <div class="col-md-6">
+                <small class="text-muted d-block">No. WhatsApp / HP:</small>
+                <span class="text-dark fw-semibold" id="resNoHp">-</span>
+              </div>
+              <div class="col-md-12">
+                <small class="text-muted d-block">Alamat Rumah:</small>
+                <span class="text-dark fw-semibold" id="resAlamat">-</span>
+              </div>
+            </div>
+
+            <div class="p-3 bg-light rounded border mt-4 d-flex justify-content-between align-items-center">
+              <div>
+                <small class="text-muted d-block">Tanggal Pendaftaran:</small>
+                <strong class="text-navy" id="resTglDaftar">-</strong>
+              </div>
+              <div class="text-end">
+                <span class="badge bg-success px-3 py-2 fs-6"><i class="bi bi-patch-check-fill me-1"></i>Status: Terdaftar Online</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-center gap-3">
+            <button type="button" class="btn btn-navy px-4 btn-lg" onclick="window.print()"><i class="bi bi-printer me-2"></i>Cetak Kartu Bukti</button>
+            <a href="index.html" class="btn btn-outline-secondary px-4 btn-lg"><i class="bi bi-house me-2"></i>Kembali ke Beranda</a>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h6>SMP Negeri 2 Harapan Bangsa</h6>
+        <p class="small mb-3">Jl. Pendidikan No. 45, Harapan Makmur, Jawa Barat 40291.</p>
+        <div class="map-box"><i class="bi bi-geo-alt"></i> Peta lokasi sekolah</div>
+      </div>
+      <div class="col-lg-4">
+        <h6>Tautan Cepat</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="index.html">Beranda</a></li>
+          <li class="mb-2"><a href="profil.html">Profil SMP</a></li>
+          <li class="mb-2"><a href="kurikulum.html">Kurikulum K13</a></li>
+          <li class="mb-2"><a href="guru.html">Guru &amp; Tenaga Pendidik</a></li>
+          <li class="mb-2"><a href="mapel.html">Mata Pelajaran</a></li>
+          <li class="mb-2"><a href="ppdb.html">Informasi PPDB</a></li>
+          <li class="mb-2"><a href="pendaftaran.html">Pendaftaran Online</a></li>
+          <li class="mb-2"><a href="berita.html">Berita &amp; Kegiatan</a></li>
+          <li class="mb-2"><a href="login.html">Login Portal Akademik</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6>Kontak</h6>
+        <ul class="list-unstyled small mb-3">
+          <li class="mb-2"><i class="bi bi-telephone me-2"></i>(022) 123-4567</li>
+          <li class="mb-2"><i class="bi bi-envelope me-2"></i>info@smpn2harapanbangsa.sch.id</li>
+          <li class="mb-2"><i class="bi bi-clock me-2"></i>Senin&ndash;Jumat, 07.00&ndash;15.00</li>
+        </ul>
+        <div>
+          <a href="#" class="social-dot"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-dot"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-dot"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom text-center">
+      &copy; 2026 SMP Negeri 2 Harapan Bangsa. Prototype tampilan &mdash; bukan situs resmi.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app-data.js"></script>
+<script>
+  var currentStep = 1;
+
+  function updateStepWizard(step) {
+    for (var i = 1; i <= 4; i++) {
+      var item = document.getElementById('wizardStep' + i);
+      var content = document.getElementById('stepContent' + i);
+      if (i === step) {
+        item.classList.add('active');
+        item.classList.remove('completed');
+        content.classList.remove('d-none');
+      } else if (i < step) {
+        item.classList.remove('active');
+        item.classList.add('completed');
+        content.classList.add('d-none');
+      } else {
+        item.classList.remove('active', 'completed');
+        content.classList.add('d-none');
+      }
+    }
+  }
+
+  function isDuplicateNisn(nisn) {
+    if (typeof getPortalData !== 'function') return false;
+    var data = getPortalData();
+    var inPpdb = (data.ppdb || []).some(function (item) { return String(item.nisn || '').trim() === nisn; });
+    var inSiswa = (data.siswas || []).some(function (item) { return String(item.nisn || '').trim() === nisn; });
+    return inPpdb || inSiswa;
+  }
+
+  function isValidPhone(raw) {
+    var cleaned = String(raw || '').replace(/[\s()-]/g, '');
+    return /^\+?\d{10,15}$/.test(cleaned);
+  }
+
+  function nextStep(targetStep) {
+    if (targetStep === 2) {
+      var nisn = document.getElementById('nisn').value.trim();
+      var nama = document.getElementById('namaLengkap').value.trim();
+      var tempat = document.getElementById('tempatLahir').value.trim();
+      var tgl = document.getElementById('tglLahir').value;
+      var jk = document.getElementById('jenisKelamin').value;
+      var asal = document.getElementById('asalSekolah').value.trim();
+
+      if (!nisn || !nama || !tempat || !tgl || !jk || !asal) {
+        alert('Mohon lengkapi semua bidang bertanda bintang (*) pada Data Siswa!');
+        return;
+      }
+      if (!/^\d{10}$/.test(nisn)) {
+        alert('NISN harus berupa tepat 10 digit angka sesuai data Dapodik SD.');
+        return;
+      }
+      if (isDuplicateNisn(nisn)) {
+        alert('NISN tersebut sudah terdaftar di sistem PPDB atau data siswa aktif.');
+        return;
+      }
+    } else if (targetStep === 3) {
+      var ayah = document.getElementById('namaAyah').value.trim();
+      var pekerjaanAyah = document.getElementById('pekerjaanAyah').value.trim();
+      var ibu = document.getElementById('namaIbu').value.trim();
+      var noHp = document.getElementById('noHp').value.trim();
+      var alamat = document.getElementById('alamatRumah').value.trim();
+
+      if (!ayah || !pekerjaanAyah || !ibu || !noHp || !alamat) {
+        alert('Mohon lengkapi semua bidang bertanda bintang (*) pada Data Orang Tua!');
+        return;
+      }
+      if (!isValidPhone(noHp)) {
+        alert('Format Nomor HP / WhatsApp tidak valid. Masukkan 10–15 digit angka.');
+        return;
+      }
+    }
+    currentStep = targetStep;
+    updateStepWizard(currentStep);
+    window.scrollTo({ top: 250, behavior: 'smooth' });
+  }
+
+  function prevStep(targetStep) {
+    currentStep = targetStep;
+    updateStepWizard(currentStep);
+    window.scrollTo({ top: 250, behavior: 'smooth' });
+  }
+
+  function updateFileLabel(inputId, labelId) {
+    var input = document.getElementById(inputId);
+    var label = document.getElementById(labelId);
+    if (input && label && input.files && input.files[0]) {
+      label.replaceChildren();
+      var wrapper = document.createElement('span');
+      wrapper.className = 'text-success fw-semibold';
+      var icon = document.createElement('i');
+      icon.className = 'bi bi-check-circle-fill me-1';
+      wrapper.appendChild(icon);
+      wrapper.appendChild(document.createTextNode(input.files[0].name));
+      label.appendChild(wrapper);
+    }
+  }
+
+  function submitRegistration() {
+    var check = document.getElementById('checkPernyataan');
+    if (!check.checked) {
+      alert('Mohon centang persetujuan pernyataan bahwa data yang diberikan adalah benar.');
+      return;
+    }
+
+    var nama = document.getElementById('namaLengkap').value.trim();
+    var nisn = document.getElementById('nisn').value.trim();
+    var tempat = document.getElementById('tempatLahir').value.trim();
+    var tgl = document.getElementById('tglLahir').value;
+    var jk = document.getElementById('jenisKelamin').value;
+    var asal = document.getElementById('asalSekolah').value.trim();
+    var ayah = document.getElementById('namaAyah').value.trim();
+    var noHp = document.getElementById('noHp').value.trim();
+    var alamat = document.getElementById('alamatRumah').value.trim();
+
+    if (!nama || !nisn || !tempat || !tgl || !jk || !asal || !ayah || !noHp || !alamat) {
+      alert('Data siswa atau orang tua belum lengkap. Silakan periksa kembali langkah sebelumnya.');
+      return;
+    }
+    if (!/^\d{10}$/.test(nisn)) {
+      alert('NISN harus berupa tepat 10 digit angka.');
+      return;
+    }
+    if (!isValidPhone(noHp)) {
+      alert('Format Nomor HP / WhatsApp tidak valid.');
+      return;
+    }
+    if (isDuplicateNisn(nisn)) {
+      alert('NISN tersebut sudah terdaftar di sistem PPDB atau data siswa aktif.');
+      return;
+    }
+
+    var requiredFiles = [
+      { id: 'fileAkta', label: 'Fotokopi Akta Kelahiran' },
+      { id: 'fileKk', label: 'Fotokopi Kartu Keluarga (KK)' },
+      { id: 'fileIjazah', label: 'Fotokopi SKL / Ijazah SD' },
+      { id: 'fileFoto', label: 'Pas Foto 3x4 Berwarna' }
+    ];
+    var berkas = {};
+    for (var i = 0; i < requiredFiles.length; i++) {
+      var inputEl = document.getElementById(requiredFiles[i].id);
+      if (!inputEl || !inputEl.files || !inputEl.files[0]) {
+        alert('Mohon unggah berkas wajib: ' + requiredFiles[i].label + '.');
+        return;
+      }
+      if (inputEl.files[0].size > 2 * 1024 * 1024) {
+        alert('Ukuran berkas ' + requiredFiles[i].label + ' melebihi batas 2MB.');
+        return;
+      }
+      berkas[requiredFiles[i].id] = inputEl.files[0].name;
+    }
+
+    var portalData = typeof getPortalData === 'function' ? getPortalData() : { ppdb: [] };
+    portalData.ppdb = portalData.ppdb || [];
+
+    var noReg = '';
+    do {
+      var randNum = Math.floor(10000 + Math.random() * 90000);
+      noReg = 'PPDB-2027-' + randNum;
+    } while (portalData.ppdb.some(function (item) { return item.noReg === noReg; }));
+
+    var tanggalDaftar = new Date().toISOString().slice(0, 10);
+
+    portalData.ppdb.push({
+      noReg: noReg,
+      nama: nama,
+      nisn: nisn,
+      ttl: tempat + ', ' + tgl,
+      jenisKelamin: jk,
+      asalSekolah: asal,
+      orangTua: ayah,
+      noHp: noHp,
+      alamat: alamat,
+      berkas: berkas,
+      status: 'Menunggu',
+      tanggalDaftar: tanggalDaftar
+    });
+    if (typeof savePortalData === 'function') {
+      savePortalData(portalData);
+    }
+
+    document.getElementById('resNoReg').innerText = noReg;
+    document.getElementById('resNama').innerText = nama;
+    document.getElementById('resNisn').innerText = nisn;
+    document.getElementById('resTtl').innerText = tempat + ', ' + tgl + ' (' + jk + ')';
+    document.getElementById('resAsalSekolah').innerText = asal;
+    document.getElementById('resOrangTua').innerText = ayah;
+    document.getElementById('resNoHp').innerText = noHp;
+    document.getElementById('resAlamat').innerText = alamat;
+    document.getElementById('resTglDaftar').innerText = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    currentStep = 4;
+    updateStepWizard(4);
+    window.scrollTo({ top: 250, behavior: 'smooth' });
+  }
+
+  var navbar = document.getElementById('mainNavbar');
+  window.addEventListener('scroll', function () {
+    navbar.classList.toggle('navbar-scrolled', window.scrollY > 30);
+  });
+</script>
+</body>
+</html>

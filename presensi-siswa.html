@@ -1,0 +1,49 @@
+<header class="dashboard-header">
+  <div>
+    <h2>Dashboard</h2>
+    <small id="dashboardDateLabel">—</small>
+  </div>
+  <div class="dashboard-action-group">
+    <span class="text-secondary small">Rekap semester</span>
+  </div>
+</header>
+
+<div class="dashboard-main-grid">
+  <div class="attendance-banner" aria-label="Ringkasan kehadiran siswa">
+    <div class="attendance-text">
+      <h3>Rekap Kehadiran</h3>
+      <p class="mb-0">Jumlah berikut mengikuti rekap yang tersimpan. Riwayat absensi per tanggal belum tersedia.</p>
+    </div>
+    <div class="calendar-icon" aria-hidden="true"><i class="bi bi-calendar-check fs-2"></i></div>
+  </div>
+
+  <div class="kpi-stack">
+    <div class="kpi-card danger-card">
+      <div class="kpi-number" id="siswaAlpaTotal">—</div>
+      <div class="kpi-label">Tanpa Keterangan</div>
+    </div>
+    <div class="kpi-card amber-card">
+      <div class="kpi-number" id="siswaIzinTotal">—</div>
+      <div class="kpi-label">Izin</div>
+    </div>
+    <div class="kpi-card info-card">
+      <div class="kpi-number" id="siswaSakitTotal">—</div>
+      <div class="kpi-label">Sakit</div>
+    </div>
+  </div>
+</div>
+
+<div class="dashboard-bottom-grid">
+  <div class="history-panel">
+    <div class="history-head">
+      <h4>Riwayat Absensi</h4>
+      <div class="range-pill">Rekap semester</div>
+    </div>
+    <p class="text-secondary mb-0" id="attendanceHistoryNotice">Riwayat harian belum tersedia di data aplikasi. Angka di halaman ini hanya merupakan rekap total.</p>
+  </div>
+
+  <div class="presence-card">
+    <div class="presence-number" id="siswaHadirTotal">—</div>
+    <div class="presence-label">Hadir</div>
+  </div>
+</div>

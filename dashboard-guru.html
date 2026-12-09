@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Guru — Portal Akademik</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+<style>
+  .page-panel { display: none; }
+  .page-panel.active { display: block; animation: fadeInPage 0.2s ease; }
+  .role-hidden { display: none !important; }
+  @keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cetak hanya dokumen rapor, bukan navigasi/dashboard aplikasi. */
+  @page { size: A4 landscape; margin: 10mm; }
+  @media print {
+    html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+    body * { visibility: hidden; }
+    .rapor-print-container, .rapor-print-container * { visibility: visible; }
+    .sidebar, .topbar, .no-print, .offcanvas-backdrop { display: none !important; }
+    .rapor-print-container {
+      display: block !important;
+      position: absolute !important;
+      left: 0 !important;
+      top: 0 !important;
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: #fff !important;
+    }
+    .rapor-print-container .row { display: flex !important; }
+    .rapor-print-container .col-6 { width: 50% !important; }
+    .rapor-print-container .col-md-7 { width: 58.333333% !important; }
+    .rapor-print-container .col-md-5 { width: 41.666667% !important; }
+    .rapor-print-container table { width: 100%; font-size: 8.5pt; border-collapse: collapse; }
+    .rapor-print-container thead { display: table-header-group; }
+    .rapor-print-container tr, .rapor-print-container td, .rapor-print-container th { break-inside: avoid; }
+    .rapor-print-container h3, .rapor-print-container h4, .rapor-print-container h6 { break-after: avoid; }
+    .rapor-print-container .badge { color: #000 !important; background: #fff !important; border: 1px solid #888; }
+    .rapor-print-container .text-secondary { color: #333 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="d-flex app-shell">
+
+  <!-- SIDEBAR -->
+  <div class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebarOffcanvas">
+    <div class="offcanvas-header d-lg-none">
+      <h5 class="offcanvas-title text-white">Menu Portal</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebarOffcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column p-0">
+      <div class="sidebar-brand">
+        <span class="brand-mark">HB</span>
+        <div>
+          <div class="brand-name">Portal Akademik</div>
+          <small>SMP Negeri 2 Harapan Bangsa</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav flex-grow-1">
+        <div class="nav-section-label">Menu Sesuai Penugasan</div>
+        <a class="nav-link page-link active" href="#ringkasan" data-page="dashboard"><i class="bi bi-grid-1x2-fill"></i> Ringkasan Dashboard</a>
+        <a class="nav-link page-link" href="#input-nilai" data-page="input-nilai" data-role-required="guru_mapel"><i class="bi bi-pencil-square"></i> 2. Input Nilai Pelajaran</a>
+        <a class="nav-link page-link" href="#absensi-wali" data-page="absensi-wali" data-role-required="wali_kelas"><i class="bi bi-calendar-check-fill"></i> 3. Absensi &amp; Catatan Karakter</a>
+        <a class="nav-link page-link" href="#ekstrakurikuler" data-page="ekstrakurikuler" data-role-required="pembina"><i class="bi bi-award-fill"></i> 4. Ekstrakurikuler</a>
+        <a class="nav-link page-link" href="#rekap-wali" data-page="rekap-wali" data-role-required="wali_kelas"><i class="bi bi-shield-check"></i> 5. Rekap &amp; Kunci Rapor</a>
+        <a class="nav-link page-link" href="#cetak-rapor" data-page="cetak-rapor" data-role-required="wali_kelas"><i class="bi bi-printer-fill"></i> 6. Cetak Rapor (PDF)</a>
+
+        <div class="nav-section-label">Akun</div>
+        <a class="nav-link" href="login.html" onclick="clearCurrentSession(); window.location.href='login.html'; return false;"><i class="bi bi-box-arrow-right"></i> Keluar</a>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="small text-gold fw-semibold mb-1" id="sidebarRoleTitle">Wali Kelas VII-A</div>
+        <i class="bi bi-person-circle me-1"></i> <span id="sidebarUserName">Rina Marlina, S.Pd.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content flex-grow-1">
+    
+    <!-- TOPBAR & ROLE SWITCHER -->
+    <div class="topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas">
+          <i class="bi bi-list"></i>
+        </button>
+        <div>
+          <h1 class="page-title mb-0">Dashboard Guru &amp; Wali Kelas</h1>
+          <small class="text-secondary">Sistem Pengolahan Rapor SMP Negeri 2 Harapan Bangsa</small>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="content-pad">
+
+      <!-- BANNER ALUR SISTEM -->
+      <div class="alert alert-navy bg-navy text-white rounded-4 p-3 mb-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <div>
+          <div class="fw-bold fs-6 text-gold mb-1" id="activeRoleNoticeHeader">
+            <i class="bi bi-person-badge-fill me-2"></i>Peran Aktif: Wali Kelas VII-A &amp; Pembina Ekstrakurikuler
+          </div>
+          <div class="small opacity-85" id="activeRoleNoticeSub">
+            Anda bertugas menginput absensi, nilai ekstrakurikuler, rekap nilai 6 mapel, catatan perkembangan, dan mengunci data rapor.
+          </div>
+        </div>
+        <span class="badge bg-gold text-navy px-3 py-2 fw-semibold" id="activeLockStatusBadge">
+          Status Data: Terbuka (Dapat Diisi)
+        </span>
+      </div>
+
+      <!-- ================= 1. RINGKASAN DASHBOARD ================= -->
+      <div class="page-panel active" data-page="dashboard">
+        <div id="ringkasan">
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+              <div class="app-dash-card d-flex align-items-center gap-3">
+                <div class="stat-icon" style="background:var(--gold-100); color:var(--gold-600);"><i class="bi bi-people-fill"></i></div>
+                <div>
+                  <div class="stat-value" id="statJumlahSiswaKelas">5</div>
+                  <div class="text-secondary small" id="statLabelSiswaKelas">Siswa Kelas VII-A</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="app-dash-card d-flex align-items-center gap-3">
+                <div class="stat-icon" style="background:#E7EEF9; color:var(--navy-700);"><i class="bi bi-journal-bookmark-fill"></i></div>
+                <div>
+                  <div class="stat-value" id="statMapelTerisi">6 / 6</div>
+                  <div class="text-secondary small">Mapel Terisi</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="app-dash-card d-flex align-items-center gap-3">
+                <div class="stat-icon" style="background:#E6F4EA; color:var(--success);"><i class="bi bi-check-circle-fill"></i></div>
+                <div>
+                  <div class="stat-value" id="statStatusKunci">Terbuka</div>
+                  <div class="text-secondary small">Status Kunci Wali Kelas</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <div class="app-dash-card d-flex align-items-center gap-3">
+                <div class="stat-icon" style="background:#FDECEA; color:var(--danger);"><i class="bi bi-printer-fill"></i></div>
+                <div>
+                  <div class="stat-value">Siap</div>
+                  <div class="text-secondary small">Cetak Rapor Siswa</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workflow Steps Guide Card -->
+          <div class="section-card">
+            <div class="section-card-head">
+              <h5><i class="bi bi-diagram-3-fill me-2 text-gold"></i>Alur Pengolahan Data Rapor (5 Tahap)</h5>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 bg-light h-100">
+                  <div class="badge bg-navy mb-2">Tahap 1 &amp; 2</div>
+                  <h6>1. Admin &amp; 2. Guru Mapel</h6>
+                  <p class="small text-secondary mb-0">Admin mengatur data dasar &amp; jadwal. Setiap guru menginput nilai harian, UTS, dan UAS hanya untuk mata pelajaran yang diampunya; tugas wali kelas dapat dirangkap pada akun yang sama.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 bg-light h-100">
+                  <div class="badge bg-gold text-navy mb-2">Tahap 3 &amp; 4</div>
+                  <h6>3. Wali Kelas &amp; 4. Rekap Data</h6>
+                  <p class="small text-secondary mb-0">Wali kelas mengelola absensi dan catatan karakter; pembina menilai kegiatan yang ditugaskan. Wali kelas memeriksa kelengkapan dan mengunci data rapor.</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 border rounded-3 bg-light h-100">
+                  <div class="badge bg-success mb-2">Tahap 5</div>
+                  <h6>5. Cetak Rapor (Sistem)</h6>
+                  <p class="small text-secondary mb-0">Sistem menggabungkan seluruh nilai &amp; catatan menjadi Rapor Resmi (PDF / Cetak) untuk orang tua.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= 2. INPUT NILAI PELAJARAN (GURU MAPEL) ================= -->
+      <div class="page-panel" data-page="input-nilai" data-role-required="guru_mapel">
+        <div class="section-card" id="input-nilai">
+          <div class="section-card-head">
+            <div>
+              <h5><i class="bi bi-pencil-square me-2 text-gold"></i>2. Input Nilai Pelajaran (sesuai mata pelajaran yang diampu)</h5>
+              <small class="text-secondary">Guru hanya bisa mengubah nilai mata pelajaran yang diampunya sendiri.</small>
+            </div>
+            <div id="noticeLockBannerGuru" class="d-none badge bg-danger fs-6 p-2">
+              <i class="bi bi-lock-fill me-1"></i>DATA TELAH DIKUNCI OLEH WALI KELAS (Read-Only)
+            </div>
+          </div>
+
+          <form id="formInputNilaiMapel" class="nilai-input-form">
+            <div class="nilai-input-topbar">
+              <div>
+                <h2>Rekapan Nilai</h2>
+                <p>Masukkan nilai siswa berdasarkan komponen penilaian yang berlaku.</p>
+              </div>
+              <span class="nilai-year-pill"><i class="bi bi-calendar3 me-2"></i>Tahun ajaran 2026/2027</span>
+            </div>
+
+            <div class="nilai-input-card">
+              <div class="nilai-input-card-head">
+                <div>
+                  <h3>Input Nilai Siswa</h3>
+                  <p>Pilih kelas, mata pelajaran, dan nama siswa.</p>
+                </div>
+                <span class="nilai-status-badge" id="nilaiSaveStatusBadge">• Memuat status</span>
+              </div>
+
+              <div class="nilai-select-grid">
+                <div class="nilai-select-box">
+                  <label class="form-label" for="selectKelasMapel">Kelas</label>
+                  <select class="form-select" id="selectKelasMapel" aria-label="Pilih kelas">
+                    <option value="" selected>Semua Kelas</option>
+                    <option value="VII-A">VII-A</option>
+                    <option value="VII-B">VII-B</option>
+                  </select>
+                </div>
+
+                <div class="nilai-select-box">
+                  <label class="form-label" for="selectMapelForm">Mata Pelajaran</label>
+                  <select class="form-select" id="selectMapelForm" required>
+                    <option value="MTK" selected>Matematika</option>
+                    <option value="IPA">Ilmu Pengetahuan Alam (IPA)</option>
+                    <option value="PAI">Pendidikan Agama Islam (PAI)</option>
+                    <option value="BIN">Bahasa Indonesia</option>
+                    <option value="ING">Bahasa Inggris</option>
+                    <option value="PJOK">Pendidikan Jasmani, Olahraga, dan Kesehatan (PJOK)</option>
+                  </select>
+                </div>
+
+                <div class="nilai-select-box">
+                  <label class="form-label" for="selectSiswaMapel">Nama Siswa</label>
+                  <select class="form-select" id="selectSiswaMapel" required>
+                    <option value="0091234561">Bagas Prasetyo</option>
+                    <option value="0091234562">Citra Ayu Lestari</option>
+                    <option value="0091234563">Doni Setiawan</option>
+                    <option value="0091234564">Eka Putri Wulandari</option>
+                    <option value="0091234565">Farhan Maulana</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="nilai-penilaian-wrap">
+                <div class="nilai-component-header">
+                  <h4>Komponen penilaian</h4>
+                  <div class="alert alert-info py-2 px-3 mb-0 small" id="mapelPermissionAlert">
+                    <i class="bi bi-info-circle me-1"></i>Mapel diampu: <strong id="currentMapelTeacherName">IPA</strong>
+                  </div>
+                </div>
+
+                <div class="nilai-score-grid">
+                  <div class="nilai-score-card">
+                    <div class="score-label-row">
+                      <span>Tugas</span>
+                      <span class="score-badge">30%</span>
+                    </div>
+                    <input type="number" min="0" max="100" step="0.1" class="form-control input-hitung" id="inputNilaiTugas" value="" required>
+                    <small>Nilai tugas</small>
+                  </div>
+
+                  <div class="nilai-score-card">
+                    <div class="score-label-row">
+                      <span>UTS</span>
+                      <span class="score-badge">30%</span>
+                    </div>
+                    <input type="number" min="0" max="100" step="0.1" class="form-control input-hitung" id="inputNilaiUTS" value="" required>
+                    <small>Ujian Tengah Semester</small>
+                  </div>
+
+                  <div class="nilai-score-card">
+                    <div class="score-label-row">
+                      <span>UAS</span>
+                      <span class="score-badge">40%</span>
+                    </div>
+                    <input type="number" min="0" max="100" step="0.1" class="form-control input-hitung" id="inputNilaiUAS" value="" required>
+                    <small>Ujian Akhir Semester</small>
+                  </div>
+
+                  <aside class="nilai-summary-card">
+                    <div class="summary-head">
+                      <span>Nilai Akhir</span>
+                      <span class="summary-badge">OTOMATIS</span>
+                    </div>
+                    <div class="summary-total">
+                      <input type="text" id="inputNilaiAkhirCalc" value="—" readonly>
+                      <span>/ 100</span>
+                    </div>
+
+                    <div class="summary-breakdown">
+                      <div class="summary-row">
+                        <span>Tugas • 30%</span>
+                        <strong id="summaryBreakdownTugas">—</strong>
+                      </div>
+                      <div class="summary-row">
+                        <span>UTS • 30%</span>
+                        <strong id="summaryBreakdownUTS">—</strong>
+                      </div>
+                      <div class="summary-row">
+                        <span>UAS • 40%</span>
+                        <strong id="summaryBreakdownUAS">—</strong>
+                      </div>
+                    </div>
+                    <p id="summaryStudentHint">Pilih siswa untuk melihat rincian perhitungan bobot nilai.</p>
+                  </aside>
+                </div>
+
+                <div class="nilai-formula-box">
+                  <div class="formula-title">Rumus nilai akhir</div>
+                  <div class="formula-raw">(Tugas × 30%) + (UTS × 30%) + (UAS × 40%)</div>
+                  <div class="formula-inline">Nilai akhir dihitung otomatis dari nilai Tugas (30%), UTS (30%), dan UAS (40%)</div>
+                </div>
+
+                <div class="nilai-note">
+                  <i class="bi bi-info-circle"></i>
+                  <span>Nilai akhir dihitung otomatis berdasarkan nilai dan bobot di atas.</span>
+                </div>
+              </div>
+
+              <div class="nilai-footer-actions">
+                <button type="button" class="btn btn-light btn-outline-secondary" id="btnResetNilaiMapel">Batal</button>
+                <button type="submit" class="btn btn-success" id="btnSimpanNilaiMapel">
+                  <i class="bi bi-save2 me-2"></i> Simpan Nilai
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Table preview Mapel untuk Siswa Pilihan -->
+          <div class="mt-4 pt-3 border-top">
+            <h6 class="fw-bold text-navy mb-3"><i class="bi bi-table me-2 text-gold"></i>Rekap Nilai Mata Pelajaran Siswa Terpilih:</h6>
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Mata Pelajaran</th><th>Guru Pengampu</th><th class="text-center">Tugas (30%)</th>
+                    <th class="text-center">UTS (30%)</th><th class="text-center">UAS (40%)</th>
+                    <th class="text-center">Nilai Akhir</th><th class="text-center">Status Mapel</th>
+                  </tr>
+                </thead>
+                <tbody id="tabelPreviewMapelSiswa">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= 3. ABSENSI & CATATAN KARAKTER (WALI KELAS) ================= -->
+      <div class="page-panel" data-page="absensi-wali" data-role-required="wali_kelas">
+        <div class="section-card" id="absensi-wali">
+          <div class="section-card-head">
+            <div>
+              <h5><i class="bi bi-calendar-check-fill me-2 text-gold"></i>3. Absensi &amp; Catatan Karakter</h5>
+              <small class="text-secondary">Khusus wali kelas: kelola kehadiran dan catatan perkembangan sikap siswa di kelas yang menjadi tanggung jawab Anda.</small>
+            </div>
+          </div>
+          <div class="alert alert-info py-2 px-3 mb-3 small" id="noticeWaliOnlyAbsensi">
+            <i class="bi bi-info-circle me-1"></i>Daftar siswa pada halaman ini dibatasi pada kelas wali yang ditugaskan.
+          </div>
+          <div class="row g-4">
+            <div class="col-12">
+              <div class="border rounded-4 p-3 bg-light">
+                <h6 class="fw-bold text-navy mb-3"><i class="bi bi-calendar-event me-2 text-gold"></i>Rekap Kehadiran Siswa (Semester Ganjil)</h6>
+                <form id="formAbsensiWali">
+                  <div class="mb-3">
+                    <label class="form-label" for="selectSiswaAbsensi">Siswa (kelas wali)</label>
+                    <select class="form-select" id="selectSiswaAbsensi" required aria-label="Pilih siswa untuk absensi">
+                      <option value="">Memuat daftar siswa…</option>
+                    </select>
+                  </div>
+                  <div class="row g-2 mb-3">
+                    <div class="col-6 col-md-3"><label class="form-label small" for="inputHadir">Hadir (Hari)</label><input type="number" class="form-control" id="inputHadir" min="0" step="1" value="" required></div>
+                    <div class="col-6 col-md-3"><label class="form-label small" for="inputSakit">Sakit (Hari)</label><input type="number" class="form-control" id="inputSakit" min="0" step="1" value="" required></div>
+                    <div class="col-6 col-md-3"><label class="form-label small" for="inputIzin">Izin (Hari)</label><input type="number" class="form-control" id="inputIzin" min="0" step="1" value="" required></div>
+                    <div class="col-6 col-md-3"><label class="form-label small" for="inputAlpa">Alpa (Hari)</label><input type="number" class="form-control" id="inputAlpa" min="0" step="1" value="" required></div>
+                  </div>
+                  <button type="submit" class="btn btn-navy btn-sm"><i class="bi bi-save2 me-1"></i>Simpan Absensi</button>
+                </form>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="border rounded-4 p-3 bg-light">
+                <h6 class="fw-bold text-navy mb-3"><i class="bi bi-person-check-fill me-2 text-gold"></i>Catatan Karakter &amp; Sikap Siswa</h6>
+                <form class="row g-3" id="formKarakterWali">
+                  <div class="col-12">
+                    <label class="form-label small" for="selectSiswaKarakter">Siswa (kelas wali)</label>
+                    <select class="form-select form-select-sm" id="selectSiswaKarakter" required aria-label="Pilih siswa untuk catatan karakter">
+                      <option value="">Memuat daftar siswa…</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4"><label class="form-label small" for="inputKarakterDisiplin">Kedisiplinan</label><textarea class="form-control form-control-sm" id="inputKarakterDisiplin" rows="2" placeholder="Catatan kedisiplinan" required></textarea></div>
+                  <div class="col-md-4"><label class="form-label small" for="inputKarakterTanggungJawab">Tanggung Jawab</label><textarea class="form-control form-control-sm" id="inputKarakterTanggungJawab" rows="2" placeholder="Catatan tanggung jawab" required></textarea></div>
+                  <div class="col-md-4"><label class="form-label small" for="inputKarakterSopan">Kesopanan &amp; Perilaku</label><textarea class="form-control form-control-sm" id="inputKarakterSopan" rows="2" placeholder="Catatan kesopanan dan perilaku" required></textarea></div>
+                  <div class="col-12 d-flex justify-content-end"><button type="submit" class="btn btn-navy btn-sm"><i class="bi bi-save2 me-1"></i>Simpan Catatan Karakter</button></div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= 4. PENILAIAN EKSTRAKURIKULER (PEMBINA) ================= -->
+      <div class="page-panel" data-page="ekstrakurikuler" data-role-required="pembina">
+        <div class="section-card" id="ekstrakurikuler">
+          <div class="section-card-head">
+            <div>
+              <h5><i class="bi bi-award-fill me-2 text-gold"></i>4. Penilaian Ekstrakurikuler</h5>
+              <small class="text-secondary">Khusus pembina: berikan penilaian kepada siswa yang terdaftar sebagai peserta kegiatan yang Anda bina.</small>
+            </div>
+          </div>
+          <div class="alert alert-info py-2 px-3 mb-3 small" id="noticeEkstraMembership" role="status">
+            <i class="bi bi-info-circle me-1"></i>Pilih kegiatan terlebih dahulu. Daftar siswa hanya menampilkan peserta yang didaftarkan admin.
+          </div>
+          <div class="border rounded-4 p-3 bg-light">
+            <form id="formEkstraPembina" class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small" for="inputEkstraNama">Kegiatan Ekstrakurikuler yang Dibina</label>
+                <select class="form-select" id="inputEkstraNama" required aria-label="Pilih kegiatan ekstrakurikuler yang dibina">
+                  <option value="">Memuat daftar kegiatan…</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small" for="selectSiswaEkstra">Peserta Kegiatan</label>
+                <select class="form-select" id="selectSiswaEkstra" required aria-label="Pilih peserta ekstrakurikuler">
+                  <option value="">Pilih kegiatan terlebih dahulu…</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small" for="inputEkstraNilai">Nilai Huruf</label>
+                <select class="form-select" id="inputEkstraNilai" required>
+                  <option value="" selected disabled>Pilih nilai…</option>
+                  <option value="A">A (Sangat Baik)</option><option value="B">B (Baik)</option><option value="C">C (Cukup)</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small" for="inputEkstraPredikat">Predikat</label>
+                <input type="text" class="form-control" id="inputEkstraPredikat" value="" readonly placeholder="Terisi otomatis setelah memilih nilai">
+              </div>
+              <div class="col-12">
+                <label class="form-label small" for="inputEkstraKet">Keterangan Capaian</label>
+                <input type="text" class="form-control" id="inputEkstraKet" value="" placeholder="Contoh: Aktif mengikuti latihan dan mampu bekerja sama" required>
+              </div>
+              <div class="col-12 d-flex justify-content-end">
+                <button type="submit" class="btn btn-navy"><i class="bi bi-save2 me-1"></i>Simpan Penilaian Ekstrakurikuler</button>
+              </div>
+            </form>
+          </div>
+          <p class="text-secondary small mt-3 mb-0"><i class="bi bi-lightbulb me-1"></i>Nilai dan keterangan yang disimpan akan digunakan pada bagian “Kegiatan Ekstrakurikuler” di rapor siswa.</p>
+        </div>
+      </div>
+
+      <!-- ================= 5. CEK & REKAP DATA (WALI KELAS) ================= -->
+      <div class="page-panel" data-page="rekap-wali" data-role-required="wali_kelas">
+        <div class="section-card" id="rekap-wali">
+          <div class="section-card-head">
+            <div>
+              <h5><i class="bi bi-shield-check me-2 text-gold"></i>5. Cek &amp; Rekap Data Rapor (Wali Kelas)</h5>
+              <small class="text-secondary">Wali Kelas memeriksa kelengkapan nilai seluruh guru mapel, mengisi catatan perkembangan, dan mengunci data.</small>
+            </div>
+          </div>
+
+          <!-- Status Kelengkapan Mapel Checklist -->
+          <div class="card border-0 bg-cream p-3 mb-4 rounded-4">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+              <h6 class="fw-bold text-navy mb-0"><i class="bi bi-card-checklist me-2 text-gold"></i>Status Kelengkapan Input Mata Pelajaran</h6>
+              <label class="small fw-semibold" for="selectSiswaRekap">Siswa: <select id="selectSiswaRekap" class="form-select form-select-sm d-inline-block ms-1" style="width:auto;min-width:220px" required>
+                <option value="">Memuat daftar siswa…</option>
+              </select></label>
+            </div>
+            <div class="row g-3" id="containerChecklist5Mapel">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Catatan Perkembangan Belajar Siswa -->
+          <form id="formRekapWaliKelas" class="row g-3">
+            <div class="col-12">
+              <label class="form-label fw-bold" for="inputCatatanPerkembanganWali">Catatan Perkembangan Belajar Siswa (Wali Kelas)</label>
+              <textarea class="form-control" id="inputCatatanPerkembanganWali" rows="3" placeholder="Masukkan catatan perkembangan belajar siswa untuk rapor..." required></textarea>
+            </div>
+            <div class="col-12 d-flex justify-content-end">
+              <button type="submit" class="btn btn-navy btn-sm px-3" id="btnSimpanCatatanWali">
+                <i class="bi bi-save2 me-1"></i>Simpan Catatan Perkembangan
+              </button>
+            </div>
+
+            <!-- Tombol Kunci Data Rapor -->
+            <div class="col-12 d-flex align-items-center justify-content-between flex-wrap gap-2 pt-3 border-top">
+              <div>
+                <span class="fw-bold me-2">Status Penguncian Data:</span>
+                <span id="badgeLockStateWaliView" class="badge bg-success fs-6 px-3 py-2">
+                  <i class="bi bi-unlock-fill me-1"></i>TERBUKA (Guru Mapel Dapat Mengisi)
+                </span>
+              </div>
+              <button type="button" class="btn btn-danger py-2 px-4 fw-bold" id="btnToggleLockRapor">
+                <i class="bi bi-lock-fill me-1"></i>Kunci Data Rapor Sekarang
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ================= 6. CETAK RAPOR (SISTEM) ================= -->
+      <div class="page-panel" data-page="cetak-rapor" data-role-required="wali_kelas">
+        <div class="section-card no-print">
+          <div class="section-card-head mb-0">
+            <div>
+              <h5><i class="bi bi-printer-fill me-2 text-gold"></i>6. Cetak Rapor (PDF)</h5>
+              <small class="text-secondary">Dokumen rapor disusun dari nilai mata pelajaran, absensi, ekstrakurikuler, karakter, dan catatan wali kelas yang tersimpan.</small>
+            </div>
+            <div class="d-flex align-items-center flex-wrap gap-2">
+              <label class="small fw-semibold mb-0" for="selectSiswaCetakRapor">Siswa Kelas Wali:</label>
+              <select id="selectSiswaCetakRapor" class="form-select" style="width:auto;min-width:240px;" aria-label="Pilih siswa untuk dicetak rapornya">
+                <option value="">Memuat daftar siswa…</option>
+              </select>
+              <button class="btn btn-navy" type="button" onclick="window.print();">
+                <i class="bi bi-printer me-2"></i>Cetak Rapor / Simpan PDF
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRINTABLE FORMAL REPORT CARD TEMPLATE -->
+        <div class="rapor-print-container section-card border p-4 bg-white rounded-4 shadow-sm">
+          <!-- Kop Sekolah -->
+          <div class="text-center border-bottom pb-3 mb-4">
+            <h4 class="font-display fw-bold mb-1 text-navy">PEMERINTAH KABUPATEN HARAPAN MAKMUR</h4>
+            <h3 class="font-display fw-bold mb-1" style="letter-spacing:1px;">SMP NEGERI 2 HARAPAN BANGSA</h3>
+            <p class="small mb-0 text-secondary">Jl. Pendidikan No. 45, Harapan Makmur, Jawa Barat 40291 &bull; Terakreditasi A</p>
+            <div class="fw-bold mt-2 text-gold border-top border-bottom py-1 d-inline-block px-4">RAPOR PESERTA DIDIK &mdash; SEMESTER GANJIL TP. 2026/2027</div>
+          </div>
+
+          <!-- Identitas Siswa -->
+          <div class="row g-2 mb-4 small">
+            <div class="col-6">
+              <table class="table table-borderless table-sm mb-0">
+                <tr><td width="130" class="fw-bold">Nama Siswa</td><td>: <span id="raporPrintNamaSiswa">—</span></td></tr>
+                <tr><td class="fw-bold">NISN / NIS</td><td>: <span id="raporPrintNisnSiswa">—</span></td></tr>
+                <tr><td class="fw-bold">Kelas / Semester</td><td>: <span id="raporPrintKelasSiswa">—</span> / Ganjil</td></tr>
+              </table>
+            </div>
+            <div class="col-6">
+              <table class="table table-borderless table-sm mb-0">
+                <tr><td width="130" class="fw-bold">Wali Kelas</td><td>: <span id="raporPrintWaliKelas">—</span></td></tr>
+                <tr><td class="fw-bold">Tahun Ajaran</td><td>: 2026/2027</td></tr>
+                <tr><td class="fw-bold">Status Data Rapor</td><td>: <span class="badge bg-secondary" id="raporPrintLockBadge">Memuat status...</span></td></tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tabel Mapel Utama -->
+          <h6 class="fw-bold text-navy mb-2">A. Capaian Hasil Belajar</h6>
+          <table class="table table-bordered align-middle small mb-4">
+            <thead class="table-light text-center">
+              <tr>
+                <th width="40">No</th><th>Mata Pelajaran</th><th width="60">KKM</th>
+                <th width="70">Tugas</th><th width="70">UTS</th><th width="70">UAS</th>
+                <th width="90">Nilai Akhir</th><th width="80">Predikat</th><th>Capaian Kompetensi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelRaporCetakMapel">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+
+          <!-- Ekstrakurikuler & Presensi -->
+          <div class="row g-4 mb-4 small">
+            <div class="col-md-7">
+              <h6 class="fw-bold text-navy mb-2">B. Kegiatan Ekstrakurikuler</h6>
+              <table class="table table-bordered mb-0">
+                <thead class="table-light">
+                  <tr><th>Kegiatan</th><th class="text-center" width="60">Nilai</th><th>Keterangan</th></tr>
+                </thead>
+                <tbody id="tabelRaporCetakEkstra">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+            <div class="col-md-5">
+              <h6 class="fw-bold text-navy mb-2">C. Ketidakhadiran (Absensi)</h6>
+              <table class="table table-bordered mb-0">
+                <tr><td>Sakit</td><td class="text-center fw-bold" id="raporPrintSakit">—</td></tr>
+                <tr><td>Izin</td><td class="text-center fw-bold" id="raporPrintIzin">—</td></tr>
+                <tr><td>Tanpa Keterangan (Alpa)</td><td class="text-center fw-bold" id="raporPrintAlpa">—</td></tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- Catatan Karakter & Catatan Wali Kelas -->
+          <div class="border rounded p-3 mb-4 small bg-light">
+            <h6 class="fw-bold text-navy mb-2">D. Catatan Perkembangan Belajar &amp; Karakter Siswa</h6>
+            <div id="raporPrintKarakterRingkas" class="mb-2 text-secondary"></div>
+            <p class="mb-0 fst-italic" id="raporPrintCatatanWali">Belum ada catatan perkembangan.</p>
+          </div>
+
+          <!-- Tanda Tangan -->
+          <div class="row text-center small mt-5 pt-3">
+            <div class="col-4">
+              <p class="mb-5">Orang Tua / Wali Siswa</p>
+              <p class="fw-bold text-decoration-underline mb-0" id="raporPrintNamaOrtu">Belum diisi</p>
+            </div>
+            <div class="col-4">
+              <p class="mb-5">Wali Kelas</p>
+              <p class="fw-bold text-decoration-underline mb-0" id="raporPrintNamaWaliTTD">—</p>
+              <small class="text-secondary" id="raporPrintNipWali">NIP: Belum diisi</small>
+            </div>
+            <div class="col-4">
+              <p class="mb-5">Kepala SMPN 2 Harapan Bangsa</p>
+              <p class="fw-bold text-decoration-underline mb-0">Dra. Hj. Yuliana Kusuma, M.Pd.</p>
+              <small class="text-secondary">NIP. 197504182000032002</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="appToast" class="toast align-items-center text-bg-success border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="appToastBody">Data berhasil disimpan.</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app-data.js"></script>
+<script src="dashboard-guru.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guru & Tenaga Pendidik — SMP Negeri 2 Harapan Bangsa</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar navbar-expand-lg site-navbar fixed-top" id="mainNavbar">
+  <div class="container-xxl">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <span class="brand-mark">HB</span>
+      <span>
+        SMP Negeri 2 Harapan Bangsa
+        <small>Terakreditasi A &middot; Kabupaten Harapan Makmur</small>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMain">
+      <ul class="navbar-nav align-items-lg-center gap-lg-1 gap-xl-2">
+        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="profil.html">Profil SMP</a></li>
+        <li class="nav-item"><a class="nav-link" href="kurikulum.html">Kurikulum K13</a></li>
+        <li class="nav-item"><a class="nav-link active" href="guru.html">Guru</a></li>
+        <li class="nav-item"><a class="nav-link" href="mapel.html">Mata Pelajaran</a></li>
+        <li class="nav-item"><a class="nav-link" href="ppdb.html">Informasi PPDB</a></li>
+        <li class="nav-item"><a class="nav-link" href="berita.html">Berita</a></li>
+        <li class="nav-item ms-lg-2 ms-xl-3 my-2 my-lg-0">
+          <a href="login.html" class="btn btn-gold btn-sm px-3 py-2 text-nowrap"><i class="bi bi-box-arrow-in-right me-1"></i>Login Portal</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== PAGE HEADER ===================== -->
+<header class="page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house-door me-1"></i>Beranda</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Guru &amp; Tenaga Pendidik</li>
+      </ol>
+    </nav>
+    <h1 class="fw-semibold">Guru &amp; Tenaga Pendidik</h1>
+    <p class="lead text-white-50 mb-0">Profil guru pengampu dan wali kelas, serta pembina kegiatan sekolah.</p>
+  </div>
+</header>
+
+<!-- ===================== CONTENT GURU ===================== -->
+<section class="section-pad">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width: 650px;">
+      <span class="badge bg-gold-500 text-navy mb-2 px-3 py-2 fw-bold"><i class="bi bi-people-fill me-1"></i><span id="teacherDirectoryCount">8 guru terdaftar</span></span>
+      <h2 class="section-title">Pengajar &amp; Wali Kelas</h2>
+      <p class="section-lead text-secondary">Daftar guru, wali kelas, dan pembina di bawah mengikuti data akun serta penugasan pada Portal Akademik demo.</p>
+    </div>
+
+    <div class="row g-4" id="teacherDirectory"></div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h6>SMP Negeri 2 Harapan Bangsa</h6>
+        <p class="small mb-3">Jl. Pendidikan No. 45, Harapan Makmur, Jawa Barat 40291.</p>
+        <div class="map-box"><i class="bi bi-geo-alt"></i> Peta lokasi sekolah</div>
+      </div>
+      <div class="col-lg-4">
+        <h6>Tautan Cepat</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="index.html">Beranda</a></li>
+          <li class="mb-2"><a href="profil.html">Profil SMP</a></li>
+          <li class="mb-2"><a href="kurikulum.html">Kurikulum K13</a></li>
+          <li class="mb-2"><a href="guru.html">Guru &amp; Tenaga Pendidik</a></li>
+          <li class="mb-2"><a href="mapel.html">Mata Pelajaran</a></li>
+          <li class="mb-2"><a href="ppdb.html">Informasi PPDB</a></li>
+          <li class="mb-2"><a href="pendaftaran.html">Pendaftaran Online</a></li>
+          <li class="mb-2"><a href="berita.html">Berita &amp; Kegiatan</a></li>
+          <li class="mb-2"><a href="login.html">Login Portal Akademik</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6>Kontak</h6>
+        <ul class="list-unstyled small mb-3">
+          <li class="mb-2"><i class="bi bi-telephone me-2"></i>(022) 123-4567</li>
+          <li class="mb-2"><i class="bi bi-envelope me-2"></i>info@smpn2harapanbangsa.sch.id</li>
+          <li class="mb-2"><i class="bi bi-clock me-2"></i>Senin&ndash;Jumat, 07.00&ndash;15.00</li>
+        </ul>
+        <div>
+          <a href="#" class="social-dot"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-dot"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-dot"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom text-center">
+      &copy; 2026 SMP Negeri 2 Harapan Bangsa. Prototype tampilan &mdash; bukan situs resmi.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app-data.js"></script>
+<script>
+  (function () {
+    const directory = document.getElementById('teacherDirectory');
+    const countLabel = document.getElementById('teacherDirectoryCount');
+    if (!directory || typeof getPortalData !== 'function') return;
+
+    function addText(parent, tagName, className, text) {
+      const element = document.createElement(tagName);
+      if (className) element.className = className;
+      element.textContent = text == null || text === '' ? '—' : String(text);
+      parent.appendChild(element);
+      return element;
+    }
+
+    function roleLabels(teacher) {
+      const roles = Array.isArray(teacher.roles) ? teacher.roles : [teacher.role || 'guru_mapel'];
+      const labels = [];
+      if (roles.includes('guru_mapel')) {
+        const subject = teacher.mapelKode || teacher.mapel || 'Mata Pelajaran';
+        labels.push('Guru Mapel ' + subject);
+      }
+      if (roles.includes('wali_kelas')) labels.push('Wali Kelas ' + (teacher.waliKelas || 'Belum ditentukan'));
+      if (roles.includes('pembina')) {
+        const activities = Array.isArray(teacher.pembina) ? teacher.pembina.filter(Boolean) : [];
+        labels.push('Pembina ' + (activities.length ? activities.join(', ') : 'Ekstrakurikuler'));
+      }
+      return labels.length ? labels : ['Penugasan belum diatur'];
+    }
+
+    function renderTeacherDirectory() {
+      const data = getPortalData();
+      const teachers = Array.isArray(data.gurus) ? data.gurus : [];
+      directory.replaceChildren();
+      if (countLabel) countLabel.textContent = teachers.length + ' guru terdaftar';
+
+      if (!teachers.length) {
+        const emptyColumn = document.createElement('div');
+        emptyColumn.className = 'col-12';
+        addText(emptyColumn, 'p', 'text-center text-secondary py-4', 'Belum ada data guru yang terdaftar.');
+        directory.appendChild(emptyColumn);
+        return;
+      }
+
+      teachers.forEach(function (teacher) {
+        const column = document.createElement('div');
+        column.className = 'col-md-6 col-lg-4';
+        const card = document.createElement('div');
+        card.className = 'teacher-card';
+
+        const name = teacher.nama || 'Nama belum diisi';
+        const avatar = document.createElement('img');
+        avatar.className = 'teacher-avatar';
+        avatar.alt = 'Foto profil ' + name;
+        avatar.loading = 'lazy';
+        avatar.src = 'https://placehold.co/300x300/0B2545/F3E6C8?text=' + encodeURIComponent(name.replace(/,.*$/, ''));
+        card.appendChild(avatar);
+
+        roleLabels(teacher).forEach(function (label) {
+          const badge = addText(card, 'span', 'teacher-role-badge', label);
+          badge.setAttribute('title', label);
+        });
+        addText(card, 'h3', 'h5 fw-bold mb-1 text-navy', name);
+        addText(card, 'p', 'text-muted small mb-2', 'NIP: ' + (teacher.nip || 'Belum diisi'));
+
+        const info = document.createElement('div');
+        info.className = 'p-3 bg-cream rounded border text-start w-100 mt-2 mb-3';
+        addText(info, 'div', 'small text-secondary mb-1', 'Mata Pelajaran: ' + (teacher.mapel || 'Tidak mengampu mata pelajaran'));
+        addText(info, 'div', 'small text-secondary mb-1', 'Penugasan: ' + roleLabels(teacher).join(' • '));
+        addText(info, 'div', 'small text-secondary', 'Username Portal: ' + (teacher.username || 'Belum diatur'));
+        card.appendChild(info);
+
+        const descriptions = [];
+        const assignedRoles = Array.isArray(teacher.roles) ? teacher.roles : [teacher.role || 'guru_mapel'];
+        if (assignedRoles.includes('guru_mapel')) descriptions.push('mengajar ' + (teacher.mapel || teacher.mapelKode || 'mata pelajaran'));
+        if (assignedRoles.includes('wali_kelas')) descriptions.push('mendampingi kelas ' + (teacher.waliKelas || 'yang ditugaskan'));
+        if (assignedRoles.includes('pembina')) descriptions.push('membina ' + ((teacher.pembina || []).join(', ') || 'kegiatan ekstrakurikuler'));
+        addText(card, 'p', 'text-secondary small mb-0', descriptions.length ? 'Bertugas ' + descriptions.join(', dan ') + '.' : 'Penugasan belum ditentukan.');
+
+        column.appendChild(card);
+        directory.appendChild(column);
+      });
+    }
+
+    renderTeacherDirectory();
+    window.addEventListener('portal-data-updated', renderTeacherDirectory);
+    window.addEventListener('storage', function (event) {
+      if (event.key === 'portal_akademik_data') renderTeacherDirectory();
+    });
+  })();
+</script>
+<script>
+  var navbar = document.getElementById('mainNavbar');
+  window.addEventListener('scroll', function () {
+    navbar.classList.toggle('navbar-scrolled', window.scrollY > 30);
+  });
+</script>
+</body>
+</html>

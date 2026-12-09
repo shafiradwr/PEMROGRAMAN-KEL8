@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Admin — Portal Akademik</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+<style>
+  @media print {
+    body * { visibility: hidden; }
+    #printableLaporanUsia, #printableLaporanUsia * { visibility: visible; }
+    .sidebar, .topbar, .no-print { display: none !important; }
+    #printableLaporanUsia {
+      position: absolute !important;
+      left: 0 !important;
+      top: 0 !important;
+      width: 100% !important;
+      background: #fff !important;
+      padding: 16px !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="d-flex app-shell">
+
+  <!-- SIDEBAR -->
+  <div class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebarOffcanvas">
+    <div class="offcanvas-header d-lg-none">
+      <h5 class="offcanvas-title text-white">Menu</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebarOffcanvas" aria-label="Tutup"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column p-0">
+      <div class="sidebar-brand">
+        <span class="brand-mark">HB</span>
+        <div>
+          <div class="brand-name">Portal Akademik</div>
+          <small>SMP Negeri 2 Harapan Bangsa</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav flex-grow-1">
+        <div class="nav-section-label">1. Atur Data Dasar</div>
+        <a class="nav-link active" href="#ringkasan"><i class="bi bi-grid-1x2-fill"></i> Dashboard Admin</a>
+        <a class="nav-link" href="#data-guru"><i class="bi bi-person-badge-fill"></i> Daftar Guru (7 Akun Dummy)</a>
+        <a class="nav-link" href="#data-kelas"><i class="bi bi-door-open-fill"></i> Data & Wali Kelas</a>
+        <a class="nav-link" href="#data-mapel"><i class="bi bi-journal-bookmark-fill"></i> Mata Pelajaran (6 Mapel)</a>
+        <a class="nav-link" href="#jadwal-mengajar"><i class="bi bi-calendar3"></i> Jadwal Mengajar Guru</a>
+        <a class="nav-link" href="#anggota-ekstrakurikuler"><i class="bi bi-people-fill"></i> Peserta Ekstrakurikuler</a>
+        <a class="nav-link" href="#ppdb-pendaftar"><i class="bi bi-file-earmark-text-fill"></i> Data PPDB</a>
+        <a class="nav-link" href="#laporan-filter"><i class="bi bi-funnel-fill"></i> Laporan &amp; Filter Data</a>
+        <a class="nav-link" href="#tambah-akun"><i class="bi bi-person-plus-fill"></i> Tambah Akun</a>
+
+        <div class="nav-section-label">Lainnya</div>
+        <a class="nav-link" href="login.html" onclick="clearCurrentSession(); window.location.href='login.html'; return false;"><i class="bi bi-box-arrow-right"></i> Keluar</a>
+      </nav>
+
+      <div class="sidebar-user">
+        <i class="bi bi-person-circle me-1"></i> Admin Portal
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content flex-grow-1">
+    <div class="topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas">
+          <i class="bi bi-list"></i>
+        </button>
+        <h1 class="page-title">Dashboard Admin — Pengaturan Data Dasar</h1>
+      </div>
+      <div class="dropdown">
+        <button class="btn btn-light d-flex align-items-center gap-2 border" type="button" data-bs-toggle="dropdown">
+          <i class="bi bi-person-circle fs-5"></i>
+          <span class="d-none d-sm-inline">Admin Portal</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="login.html" onclick="clearCurrentSession(); window.location.href='login.html'; return false;"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-pad">
+
+      <!-- RINGKASAN -->
+      <div id="ringkasan" class="page-section">
+        <div class="alert alert-navy bg-navy text-white p-3 rounded-3 mb-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div>
+            <h6 class="fw-bold mb-1"><i class="bi bi-gear-fill me-2 text-gold"></i>Langkah 1: Pengaturan Data Dasar Sistem</h6>
+            <span class="small opacity-75">Admin mengelola 14 siswa, 2 kelas, 8 akun guru/tendik dummy, 6 mata pelajaran, penugasan wali kelas, dan pembina ekstrakurikuler.</span>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="resetPortalData(); location.reload();">
+            <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Data Default
+          </button>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="app-dash-card d-flex align-items-center gap-3">
+              <div class="stat-icon" style="background:var(--gold-100); color:var(--gold-600);"><i class="bi bi-people-fill"></i></div>
+              <div>
+                <div class="stat-value" id="adminStatTotalSiswa">14</div>
+                <div class="text-secondary small">Total Siswa Aktif (2 Kelas)</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="app-dash-card d-flex align-items-center gap-3">
+              <div class="stat-icon" style="background:#E7EEF9; color:var(--navy-700);"><i class="bi bi-person-badge-fill"></i></div>
+              <div>
+                <div class="stat-value" id="adminStatTotalGuru">8</div>
+                <div class="text-secondary small">Jumlah Akun Guru</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="app-dash-card d-flex align-items-center gap-3">
+              <div class="stat-icon" style="background:#E6F4EA; color:var(--success);"><i class="bi bi-door-open-fill"></i></div>
+              <div>
+                <div class="stat-value" id="adminStatTotalKelas">2</div>
+                <div class="text-secondary small">Total Kelas (VII-A &amp; VII-B)</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="app-dash-card d-flex align-items-center gap-3">
+              <div class="stat-icon" style="background:#FDECEA; color:var(--danger);"><i class="bi bi-journal-bookmark-fill"></i></div>
+              <div>
+                <div class="stat-value" id="adminStatTotalMapel">6</div>
+                <div class="text-secondary small">Mata Pelajaran Umum</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card border-0 shadow-sm mb-4">
+          <div class="section-card-head">
+            <div>
+              <h5><i class="bi bi-key-fill me-2 text-gold"></i>Daftar Akun Demo</h5>
+              <small class="text-secondary">Tampilan akun default untuk admin, guru, dan siswa.</small>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="border rounded-4 p-3 bg-light h-100">
+                <h6 class="fw-bold text-navy mb-3">Admin</h6>
+                <p class="mb-2"><strong>Username:</strong> admin</p>
+                <p class="mb-0"><strong>Password:</strong> 123456</p>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="border rounded-4 p-3 bg-light h-100">
+                <h6 class="fw-bold text-navy mb-3">Akun Guru Dummy</h6>
+                <p class="mb-1"><strong>Semua password:</strong> 123456</p>
+                <p class="small mb-1">Wali VII-A + Mapel + Pembina: <code>wali.vii.a</code></p>
+                <p class="small mb-1">Wali VII-B + Mapel: <code>wali.vii.b</code></p>
+                <p class="small mb-1">Guru Mapel: <code>guru.ipa</code>, <code>guru.matematika</code>, <code>guru.indonesia</code></p>
+                <p class="small mb-1">Guru Mapel + Pembina: <code>guru.inggris</code></p>
+                <p class="small mb-0">Pembina saja: <code>pembina.rohis</code></p>
+              </div>
+            </div>
+
+            <div class="col-md-12">
+              <div class="border rounded-4 p-3 bg-light h-100">
+                <h6 class="fw-bold text-navy mb-3">Murid</h6>
+                <p class="mb-0"><strong>Username:</strong> 0091234561 &nbsp; | &nbsp; <strong>Password:</strong> 123456</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAFTAR GURU -->
+      <div class="section-card page-section d-none" id="data-guru">
+        <div class="section-card-head">
+          <div>
+            <h5><i class="bi bi-person-badge-fill me-2 text-gold"></i>Data Akun dan Penugasan Guru (7 Akun Dummy)</h5>
+            <small class="text-secondary">Klik tombol edit pada baris guru untuk mengubah username, password dummy, mata pelajaran, kelas wali, dan peran tanpa mengubah file kode.</small>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>No</th><th>NIP</th><th>Nama Lengkap</th><th>Peran / Jabatan</th><th>Mapel Diampu / Tugas</th><th>Username Login</th><th class="text-end">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelDataGuruAdmin">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DATA KELAS -->
+      <div class="section-card page-section d-none" id="data-kelas">
+        <div class="section-card-head">
+          <div>
+            <h5><i class="bi bi-door-open-fill me-2 text-gold"></i>Data Kelas & Penunjukan Wali Kelas</h5>
+            <small class="text-secondary">Admin membagi kelas dan menunjuk Wali Kelas yang bertanggung jawab</small>
+          </div>
+          <button class="btn btn-navy btn-sm" data-bs-toggle="modal" data-bs-target="#modalTambahKelas">
+            <i class="bi bi-plus-lg me-1"></i>Tambah Kelas
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>No</th><th>Nama Kelas</th><th>Tingkat</th><th>Wali Kelas Ditunjuk</th><th>Jml. Siswa</th><th class="text-end">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelKelas">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- DATA MAPEL -->
+      <div class="section-card page-section d-none" id="data-mapel">
+        <div class="section-card-head">
+          <div>
+            <h5><i class="bi bi-journal-bookmark-fill me-2 text-gold"></i>Data Mata Pelajaran (6 Mapel Umum)</h5>
+            <small class="text-secondary">Admin menentukan daftar mapel umum dan menunjuk Guru Pengampu</small>
+          </div>
+          <button class="btn btn-navy btn-sm" data-bs-toggle="modal" data-bs-target="#modalTambahMapel">
+            <i class="bi bi-plus-lg me-1"></i>Tambah Mapel
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>No</th><th>Kode</th><th>Nama Mata Pelajaran</th><th>Guru Pengampu</th><th>KKM</th><th class="text-end">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelMapel">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- JADWAL MENGAJAR GURU -->
+      <div class="section-card page-section d-none" id="jadwal-mengajar">
+        <div class="section-card-head">
+          <div>
+            <h5><i class="bi bi-calendar3 me-2 text-gold"></i>Jadwal Mengajar Guru</h5>
+            <small class="text-secondary">Admin menentukan jadwal enam mata pelajaran dan akun pengampunya</small>
+          </div>
+          <button class="btn btn-navy btn-sm" data-bs-toggle="modal" data-bs-target="#modalTambahJadwal">
+            <i class="bi bi-plus-lg me-1"></i>Tambah Jadwal Mengajar
+          </button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>No</th><th>Hari</th><th>Jam</th><th>Kelas</th><th>Mata Pelajaran</th><th>Guru Pengampu</th><th class="text-end">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelJadwalAdmin">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PESERTA EKSTRAKURIKULER -->
+      <div class="section-card page-section d-none" id="anggota-ekstrakurikuler">
+        <div class="section-card-head">
+          <div>
+            <h5><i class="bi bi-people-fill me-2 text-gold"></i>Daftar Peserta Ekstrakurikuler</h5>
+            <small class="text-secondary">Admin menetapkan siswa yang terdaftar pada setiap kegiatan. Pembina hanya dapat memberi nilai kepada siswa dalam daftar ini.</small>
+          </div>
+        </div>
+        <div class="alert alert-info small py-2"><i class="bi bi-info-circle me-1"></i>Daftar awal diisi dari catatan ekstrakurikuler yang sudah tersedia. Untuk kegiatan tanpa anggota, tambahkan peserta di bawah ini.</div>
+        <form id="formAnggotaEkstrakurikuler" class="row g-3 align-items-end mb-4">
+          <div class="col-md-5">
+            <label class="form-label" for="adminPilihEkstra">Kegiatan</label>
+            <select class="form-select" id="adminPilihEkstra" required><option value="">Pilih kegiatan…</option></select>
+          </div>
+          <div class="col-md-5">
+            <label class="form-label" for="adminPilihSiswaEkstra">Siswa</label>
+            <select class="form-select" id="adminPilihSiswaEkstra" required><option value="">Pilih siswa…</option></select>
+          </div>
+          <div class="col-md-2 d-grid">
+            <button class="btn btn-navy" type="submit"><i class="bi bi-plus-lg me-1"></i>Tambah</button>
+          </div>
+        </form>
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+          <h6 class="fw-bold text-navy mb-0">Anggota pada kegiatan terpilih</h6>
+          <span class="badge bg-light text-dark border" id="adminEkstraJumlahAnggota">0 peserta</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>No</th><th>Nama Siswa</th><th>NISN</th><th>Kelas</th><th class="text-end">Aksi</th></tr></thead>
+            <tbody id="tabelAnggotaEkstrakurikuler"><tr><td colspan="5" class="text-center text-secondary py-3">Pilih kegiatan untuk melihat daftar peserta.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PPDB -->
+      <div class="section-card page-section d-none" id="ppdb-pendaftar">
+        <div class="section-card-head">
+          <div>
+            <h5><i class="bi bi-file-earmark-text-fill me-2 text-gold"></i>Data Pendaftar PPDB</h5>
+            <small class="text-secondary">Calon siswa yang sudah mendaftar online akan muncul di sini.</small>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>No</th><th>Nama Siswa</th><th>NISN</th><th>Asal Sekolah</th><th>No HP</th><th>Tanggal Daftar</th><th>Status</th><th class="text-end">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelPendaftarPPDB">
+              <tr><td colspan="8" class="text-center text-secondary py-3">Belum ada data pendaftar PPDB.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- LAPORAN & FILTER DATA -->
+      <div class="section-card page-section d-none" id="laporan-filter">
+        <div class="section-card-head">
+          <div>
+            <h5><i class="bi bi-funnel-fill me-2 text-gold"></i>Laporan &amp; Filter Data Akademik</h5>
+            <small class="text-secondary">Filter nama peserta didik &amp; tenaga pendidik, filter dua atribut (logika AND), dan laporan rentang usia 10–20 tahun.</small>
+          </div>
+        </div>
+
+        <ul class="nav nav-pills mb-4 gap-2 no-print" id="laporanFilterTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-filter-al-mz" type="button"><i class="bi bi-sort-alpha-down me-1"></i>Nama [A-L] &amp; [M-Z]</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-filter-bukan-fk" type="button"><i class="bi bi-filter-circle me-1"></i>Nama [Bukan F-K]</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-filter-dua-atribut" type="button"><i class="bi bi-sliders2 me-1"></i>Filter 2 Atribut (AND)</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-laporan-usia" type="button"><i class="bi bi-file-earmark-bar-graph me-1"></i>Laporan Usia 10–20</button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- TAB 1: NAMA [A-L] DAN [M-Z] -->
+          <div class="tab-pane fade show active" id="tab-filter-al-mz">
+            <div class="row g-3 align-items-end mb-3">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold" for="filterAlMzKategori">Sumber Data</label>
+                <select class="form-select" id="filterAlMzKategori">
+                  <option value="semua">Semua (Siswa &amp; Guru/Tendik)</option>
+                  <option value="siswa">Peserta Didik (Siswa)</option>
+                  <option value="guru">Tenaga Pendidik (Guru/Tendik)</option>
+                </select>
+              </div>
+              <div class="col-md-5">
+                <label class="form-label fw-semibold" for="filterAlMzRentang">Kelompok Huruf Awal Nama</label>
+                <select class="form-select" id="filterAlMzRentang">
+                  <option value="A-L">Nama Berawalan [A–L]</option>
+                  <option value="M-Z">Nama Berawalan [M–Z]</option>
+                  <option value="BOTH">Tampilkan Keduanya ([A–L] &amp; [M–Z])</option>
+                </select>
+              </div>
+              <div class="col-md-3 d-flex align-items-center justify-content-md-end gap-2">
+                <span class="badge bg-navy px-3 py-2" id="badgeCountAlMz">0 data</span>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <div class="p-3 bg-light border rounded-3 d-flex justify-content-between align-items-center">
+                  <span class="small fw-semibold text-navy">Kelompok Nama [A–L]</span>
+                  <span class="badge bg-primary" id="statCountAL">0 orang</span>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="p-3 bg-light border rounded-3 d-flex justify-content-between align-items-center">
+                  <span class="small fw-semibold text-navy">Kelompok Nama [M–Z]</span>
+                  <span class="badge bg-gold text-navy" id="statCountMZ">0 orang</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr><th>No</th><th>Kelompok</th><th>Nama Lengkap</th><th>Kategori</th><th>NISN / NIP</th><th>Kelas / Penugasan</th></tr>
+                </thead>
+                <tbody id="tabelFilterAlMz"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 2: NAMA [BUKAN F-K] -->
+          <div class="tab-pane fade" id="tab-filter-bukan-fk">
+            <div class="row g-3 align-items-end mb-3">
+              <div class="col-md-5">
+                <label class="form-label fw-semibold" for="filterBukanFkKategori">Sumber Data</label>
+                <select class="form-select" id="filterBukanFkKategori">
+                  <option value="semua">Semua (Siswa &amp; Guru/Tendik)</option>
+                  <option value="siswa">Peserta Didik (Siswa)</option>
+                  <option value="guru">Tenaga Pendidik (Guru/Tendik)</option>
+                </select>
+              </div>
+              <div class="col-md-7 d-flex align-items-center justify-content-md-end gap-2 flex-wrap">
+                <span class="badge bg-success px-3 py-2" id="badgeCountBukanFk">0 ditampilkan (Bukan F–K)</span>
+                <span class="badge bg-secondary px-3 py-2" id="badgeCountDikecualikanFk">0 dikecualikan (F–K)</span>
+              </div>
+            </div>
+            <div class="alert alert-light border small py-2 mb-3">
+              <i class="bi bi-info-circle me-1 text-navy"></i>Menampilkan semua data yang huruf awal namanya <strong>bukan</strong> F, G, H, I, J, atau K (hanya A–E dan L–Z).
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr><th>No</th><th>Huruf Awal</th><th>Nama Lengkap</th><th>Kategori</th><th>NISN / NIP</th><th>Kelas / Penugasan</th></tr>
+                </thead>
+                <tbody id="tabelFilterBukanFk"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 3: FILTER 2 ATRIBUT (LOGIKA AND) -->
+          <div class="tab-pane fade" id="tab-filter-dua-atribut">
+            <div class="row g-3 align-items-end mb-3">
+              <div class="col-md-4">
+                <label class="form-label fw-semibold" for="filterAndKelas">Atribut 1: Kelas (Wajib)</label>
+                <select class="form-select" id="filterAndKelas"></select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label fw-semibold" for="filterAndGender">Atribut 2: Jenis Kelamin (Wajib)</label>
+                <select class="form-select" id="filterAndGender">
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+              <div class="col-md-4 d-flex gap-2 justify-content-md-end">
+                <button type="button" class="btn btn-outline-secondary" id="btnResetFilterAnd"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset</button>
+                <span class="badge bg-navy px-3 py-2 d-inline-flex align-items-center" id="badgeCountFilterAnd">0 siswa</span>
+              </div>
+            </div>
+            <div class="alert alert-info small py-2 mb-3" id="noticeFilterAndCondition">
+              Menampilkan siswa yang memenuhi <strong>kedua atribut sekaligus (AND)</strong>.
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead>
+                  <tr><th>No</th><th>Nama Siswa</th><th>NISN</th><th>Kelas</th><th>Jenis Kelamin</th><th>Status</th><th>Usia</th></tr>
+                </thead>
+                <tbody id="tabelFilterDuaAtribut"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TAB 4: LAPORAN USIA 10-20 TAHUN -->
+          <div class="tab-pane fade" id="tab-laporan-usia">
+            <div class="row g-3 align-items-end mb-3 no-print">
+              <div class="col-md-5">
+                <label class="form-label fw-semibold" for="filterUsiaKategori">Kategori Laporan</label>
+                <select class="form-select" id="filterUsiaKategori">
+                  <option value="semua">Semua (Peserta Didik &amp; Tendik)</option>
+                  <option value="siswa">Peserta Didik (Siswa) Saja</option>
+                  <option value="guru">Tenaga Pendidik (Guru/Tendik) Saja</option>
+                </select>
+              </div>
+              <div class="col-md-7 d-flex align-items-center justify-content-md-end gap-2 flex-wrap">
+                <span class="badge bg-navy px-3 py-2" id="badgeCountUsia1020">0 orang (10–20 th)</span>
+                <button type="button" class="btn btn-gold btn-sm px-3 py-2" onclick="window.print()"><i class="bi bi-printer me-1"></i>Cetak Laporan</button>
+              </div>
+            </div>
+
+            <div id="printableLaporanUsia">
+              <div class="border rounded-3 p-3 bg-light mb-3">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                  <div>
+                    <h6 class="fw-bold text-navy mb-1">Laporan Peserta Didik &amp; Tenaga Pendidik Berusia 10–20 Tahun</h6>
+                    <div class="small text-secondary">SMP Negeri 2 Harapan Bangsa &middot; Dihitung otomatis berdasarkan tanggal lahir / NIP</div>
+                  </div>
+                  <div class="text-md-end small text-secondary" id="laporanUsiaTanggalCetak">—</div>
+                </div>
+                <div class="d-flex gap-3 flex-wrap mt-2 small">
+                  <span>Peserta Didik (10–20 th): <strong class="text-navy" id="statUsiaSiswaCount">0</strong></span>
+                  <span>Tendik (10–20 th): <strong class="text-navy" id="statUsiaGuruCount">0</strong></span>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr><th>No</th><th>Kategori</th><th>Nama Lengkap</th><th>NISN / NIP</th><th>Kelas / Penugasan</th><th>Tanggal Lahir</th><th class="text-center">Usia</th></tr>
+                  </thead>
+                  <tbody id="tabelLaporanUsia1020"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAMBAH AKUN -->
+      <div class="section-card page-section d-none" id="tambah-akun">
+        <div class="section-card-head">
+          <h5><i class="bi bi-person-plus-fill me-2 text-gold"></i>Tambah Akun Guru / Siswa</h5>
+        </div>
+
+        <ul class="nav nav-pills mb-3" id="akunTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-guru" type="button">Akun Guru</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-siswa" type="button">Akun Siswa</button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- FORM GURU -->
+          <div class="tab-pane fade show active" id="tab-guru">
+            <form class="row g-3 form-akun" id="formAkunGuru" data-role="guru">
+              <div class="col-md-6">
+                <label class="form-label">Nama Lengkap</label>
+                <input type="text" id="addGuruNama" class="form-control" placeholder="Contoh: Dra. Nurhayati, M.Pd." required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">NIP</label>
+                <input type="text" id="addGuruNip" class="form-control" placeholder="Contoh: 198501012010011001" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Mata Pelajaran (opsional)</label>
+                <input type="text" id="addGuruMapel" class="form-control" placeholder="Contoh: PJOK, IPA, atau nama mapel">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Kelas Wali (opsional)</label>
+                <select id="addGuruWaliKelas" class="form-select">
+                  <option value="">Tidak merangkap wali kelas</option>
+                  <option value="VII-A">VII-A</option>
+                  <option value="VII-B">VII-B</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Pembina Ekstrakurikuler (opsional)</label>
+                <input type="text" id="addGuruPembina" class="form-control" placeholder="Contoh: Pramuka atau Rohis">
+                <small class="text-secondary">Jika lebih dari satu, pisahkan dengan koma.</small>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Username Login (satu akun per orang)</label>
+                <input type="text" id="addGuruUsername" class="form-control" placeholder="Contoh: wali.vii.a atau guru.matematika" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Password Awal</label>
+                <input type="password" id="addGuruPassword" class="form-control" value="123456" placeholder="123456" required>
+              </div>
+              <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+                <button type="reset" class="btn btn-outline-secondary">Batal</button>
+                <button type="submit" class="btn btn-navy"><i class="bi bi-save2 me-1"></i>Simpan Akun Guru</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- FORM SISWA -->
+          <div class="tab-pane fade" id="tab-siswa">
+            <form class="row g-3 form-akun" id="formAkunSiswa" data-role="siswa">
+              <div class="col-md-6">
+                <label class="form-label" for="addSiswaNama">Nama Lengkap Siswa</label>
+                <input type="text" id="addSiswaNama" class="form-control" placeholder="Contoh: Raka Pratama" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="addSiswaNisn">NISN (Digunakan untuk Login)</label>
+                <input type="text" id="addSiswaNisn" class="form-control" placeholder="Contoh: 0091234571" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="addSiswaKelas">Kelas</label>
+                <select id="addSiswaKelas" class="form-select" required>
+                  <option value="VII-A">VII-A</option>
+                  <option value="VII-B">VII-B</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="addSiswaGender">Jenis Kelamin</label>
+                <select id="addSiswaGender" class="form-select" required>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="addSiswaWali">Nama Orang Tua/Wali</label>
+                <input type="text" id="addSiswaWali" class="form-control" placeholder="Contoh: Suparjo">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="addSiswaTglLahir">Tanggal Lahir</label>
+                <input type="date" id="addSiswaTglLahir" class="form-control" value="2013-07-15">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="addSiswaUsername">Username Alias (Opsional)</label>
+                <input type="text" id="addSiswaUsername" class="form-control" placeholder="Kosongkan jika cukup login dengan NISN">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="addSiswaPassword">Password Awal</label>
+                <input type="password" id="addSiswaPassword" class="form-control" value="123456" placeholder="123456" required>
+              </div>
+              <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+                <button type="reset" class="btn btn-outline-secondary">Batal</button>
+                <button type="submit" class="btn btn-navy"><i class="bi bi-save2 me-1"></i>Simpan Akun Siswa</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL TAMBAH KELAS -->
+<div class="modal fade" id="modalTambahKelas" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="formTambahKelas">
+        <div class="modal-header">
+          <h5 class="modal-title">Tambah Kelas Baru</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Nama Kelas</label>
+            <input type="text" class="form-control" id="inputNamaKelas" placeholder="Contoh: VIII-B" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Tingkat</label>
+            <select class="form-select" id="inputTingkatKelas" required>
+              <option value="VII">VII</option>
+              <option value="VIII">VIII</option>
+              <option value="IX">IX</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Wali Kelas Ditunjuk</label>
+            <select class="form-select" id="inputWaliKelas">
+              <option value="Rina Marlina, S.Pd.">Rina Marlina, S.Pd.</option>
+              <option value="Ahmad Fauzan, S.Pd.">Ahmad Fauzan, S.Pd.</option>
+              <option value="Dewi Kartika, S.Pd.">Dewi Kartika, S.Pd.</option>
+            </select>
+          </div>
+          <div class="mb-0">
+            <label class="form-label">Kapasitas Siswa</label>
+            <input type="number" class="form-control" id="inputKapasitasKelas" placeholder="Contoh: 32" value="32" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-navy">Simpan Kelas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL TAMBAH MAPEL -->
+<div class="modal fade" id="modalTambahMapel" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="formTambahMapel">
+        <div class="modal-header">
+          <h5 class="modal-title">Tambah Mata Pelajaran Umum</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Kode Mapel</label>
+            <input type="text" class="form-control" id="inputKodeMapel" placeholder="Contoh: PKN" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nama Mata Pelajaran</label>
+            <input type="text" class="form-control" id="inputNamaMapel" placeholder="Contoh: Pendidikan Kewarganegaraan" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Guru Pengampu</label>
+            <select class="form-select" id="inputGuruMapel">
+              <option value="Dewi Kartika, S.Pd.">Dewi Kartika, S.Pd. (IPA)</option>
+              <option value="Ahmad Fauzan, S.Pd.">Ahmad Fauzan, S.Pd. (PAI)</option>
+              <option value="Budi Santoso, M.Pd.">Budi Santoso, M.Pd. (Matematika)</option>
+              <option value="Siti Rahmawati, S.Pd.">Siti Rahmawati, S.Pd. (B. Indo)</option>
+              <option value="Eko Prasetyo, S.Pd.">Eko Prasetyo, S.Pd. (B. Inggris)</option>
+            </select>
+          </div>
+          <div class="mb-0">
+            <label class="form-label">KKM</label>
+            <input type="number" class="form-control" id="inputKkmMapel" placeholder="Contoh: 75" value="75" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-navy">Simpan Mapel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL TAMBAH JADWAL MENGAJAR -->
+<div class="modal fade" id="modalTambahJadwal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="formTambahJadwal">
+        <div class="modal-header">
+          <h5 class="modal-title">Tambah Jadwal Mengajar Guru</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Hari</label>
+            <select class="form-select" id="inputHariJadwal" required>
+              <option value="Senin">Senin</option>
+              <option value="Selasa">Selasa</option>
+              <option value="Rabu">Rabu</option>
+              <option value="Kamis">Kamis</option>
+              <option value="Jumat">Jumat</option>
+              <option value="Sabtu">Sabtu</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Jam Pelajaran</label>
+            <input type="text" class="form-control" id="inputJamJadwal" placeholder="Contoh: 07.30 - 09.00" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Kelas</label>
+            <select class="form-select" id="inputKelasJadwal" required>
+              <option value="VII-A">VII-A</option>
+              <option value="VII-B">VII-B</option>
+              <option value="VIII-A">VIII-A</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Mata Pelajaran</label>
+            <select class="form-select" id="inputMapelJadwal" required>
+              <option value="Ilmu Pengetahuan Alam">Ilmu Pengetahuan Alam (IPA)</option>
+              <option value="Pendidikan Agama Islam">Pendidikan Agama Islam (PAI)</option>
+              <option value="Matematika">Matematika</option>
+              <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+              <option value="Bahasa Inggris">Bahasa Inggris</option>
+            </select>
+          </div>
+          <div class="mb-0">
+            <label class="form-label">Guru Pengampu</label>
+            <select class="form-select" id="inputGuruJadwal" required>
+              <option value="Dewi Kartika, S.Pd.">Dewi Kartika, S.Pd.</option>
+              <option value="Ahmad Fauzan, S.Pd.">Ahmad Fauzan, S.Pd.</option>
+              <option value="Budi Santoso, M.Pd.">Budi Santoso, M.Pd.</option>
+              <option value="Siti Rahmawati, S.Pd.">Siti Rahmawati, S.Pd.</option>
+              <option value="Eko Prasetyo, S.Pd.">Eko Prasetyo, S.Pd.</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-navy">Simpan Jadwal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- MODAL EDIT AKUN DAN PERAN GURU -->
+<div class="modal fade" id="modalEditGuruAdmin" tabindex="-1" aria-labelledby="modalEditGuruAdminLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <form id="formEditGuruAdmin">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalEditGuruAdminLabel">Ubah Akun dan Penugasan Guru</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="editGuruId">
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="editGuruNama">Nama lengkap</label><input class="form-control" id="editGuruNama" required></div>
+            <div class="col-md-6"><label class="form-label" for="editGuruNip">NIP</label><input class="form-control" id="editGuruNip" required></div>
+            <div class="col-md-6"><label class="form-label" for="editGuruUsername">Username</label><input class="form-control" id="editGuruUsername" autocapitalize="none" required><small class="text-secondary">Gunakan username yang berbeda untuk setiap akun.</small></div>
+            <div class="col-md-6"><label class="form-label" for="editGuruPassword">Password dummy</label><input class="form-control" id="editGuruPassword" type="text" required><small class="text-secondary">Password contoh saat ini: 123456.</small></div>
+            <div class="col-12"><hr class="my-1"><h6 class="fw-bold">Peran akun</h6><div class="d-flex flex-wrap gap-3">
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="editRoleMapel"><label class="form-check-label" for="editRoleMapel">Guru mata pelajaran</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="editRoleWali"><label class="form-check-label" for="editRoleWali">Wali kelas</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="editRolePembina"><label class="form-check-label" for="editRolePembina">Pembina ekstrakurikuler</label></div>
+            </div></div>
+            <div class="col-md-6"><label class="form-label" for="editGuruMapelKode">Mata pelajaran</label><select class="form-select" id="editGuruMapelKode"><option value="">Tidak mengampu mapel</option></select></div>
+            <div class="col-md-6"><label class="form-label" for="editGuruWaliKelas">Kelas wali</label><select class="form-select" id="editGuruWaliKelas"><option value="">Tidak menjadi wali kelas</option></select></div>
+            <div class="col-12"><label class="form-label" for="editGuruPembina">Kegiatan ekstrakurikuler yang dibina</label><input class="form-control" id="editGuruPembina" placeholder="Contoh: Pramuka, Rohis"><small class="text-secondary">Pisahkan lebih dari satu kegiatan dengan koma. Centang peran Pembina jika akun ini membina kegiatan.</small></div>
+          </div>
+          <div class="alert alert-info small mt-3 mb-0">Perubahan penugasan akan diterapkan pada akun guru. Data nilai siswa tidak dihapus. Jika peran mapel atau wali kelas dilepas, penugasan terkait bisa perlu ditetapkan ulang.</div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button><button type="submit" class="btn btn-navy"><i class="bi bi-save2 me-1"></i>Simpan Perubahan</button></div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFIKASI -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="appToast" class="toast align-items-center text-bg-success border-0" role="alert">
+    <div class="d-flex">
+      <div class="toast-body" id="appToastBody">Data berhasil disimpan.</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app-data.js"></script>
+<script src="dashboard-admin.js"></script>
+</body>
+</html>

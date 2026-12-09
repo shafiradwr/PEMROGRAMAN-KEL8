@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mata Pelajaran K13 — SMP Negeri 2 Harapan Bangsa</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar navbar-expand-lg site-navbar fixed-top" id="mainNavbar">
+  <div class="container-xxl">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <span class="brand-mark">HB</span>
+      <span>
+        SMP Negeri 2 Harapan Bangsa
+        <small>Terakreditasi A &middot; Kabupaten Harapan Makmur</small>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMain">
+      <ul class="navbar-nav align-items-lg-center gap-lg-1 gap-xl-2">
+        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="profil.html">Profil SMP</a></li>
+        <li class="nav-item"><a class="nav-link" href="kurikulum.html">Kurikulum K13</a></li>
+        <li class="nav-item"><a class="nav-link" href="guru.html">Guru</a></li>
+        <li class="nav-item"><a class="nav-link active" href="mapel.html">Mata Pelajaran</a></li>
+        <li class="nav-item"><a class="nav-link" href="ppdb.html">Informasi PPDB</a></li>
+        <li class="nav-item"><a class="nav-link" href="berita.html">Berita</a></li>
+        <li class="nav-item ms-lg-2 ms-xl-3 my-2 my-lg-0">
+          <a href="login.html" class="btn btn-gold btn-sm px-3 py-2 text-nowrap"><i class="bi bi-box-arrow-in-right me-1"></i>Login Portal</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== PAGE HEADER ===================== -->
+<header class="page-header">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="index.html"><i class="bi bi-house-door me-1"></i>Beranda</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Mata Pelajaran</li>
+      </ol>
+    </nav>
+    <h1 class="fw-semibold">Mata Pelajaran Kurikulum 2013</h1>
+    <p class="lead text-white-50 mb-0">Daftar mata pelajaran utama, alokasi jam, kriteria KKM, dan guru pengampu.</p>
+  </div>
+</header>
+
+<!-- ===================== CONTENT MAPEL ===================== -->
+<section class="section-pad">
+  <div class="container">
+    <div class="row align-items-end mb-5">
+      <div class="col-lg-8">
+        <span class="badge bg-gold-500 text-navy mb-2 px-3 py-2 fw-bold"><i class="bi bi-book-half me-1"></i>Struktur Pembelajaran K13</span>
+        <h2 class="section-title">6 Mata Pelajaran Utama</h2>
+        <p class="section-lead text-secondary">Seluruh materi dirancang mengacu pada standar isi Kurikulum 2013 edisi revisi dengan pemanfaatan media digital.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <div class="p-3 bg-cream border rounded text-start shadow-sm d-inline-block">
+          <small class="text-secondary d-block mb-1">Total Alokasi Pembelajaran:</small>
+          <strong class="text-navy fs-5">38 - 40 Jam Pelajaran / Minggu</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- KARTU MAPEL GRID -->
+    <div class="row g-4 mb-5">
+      <!-- Mapel 1 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="subject-card h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="subject-icon"><i class="bi bi-journal-medical"></i></div>
+            <span class="subject-kkm-badge">KKM: 72</span>
+          </div>
+          <span class="badge bg-secondary mb-2">Kode: IPA</span>
+          <h3 class="h4 fw-bold text-navy mb-2">Ilmu Pengetahuan Alam</h3>
+          <p class="text-secondary small mb-3">
+            Mempelajari fenomena alamiah melalui cabang Fisika, Biologi, dan Kimia dasar dengan metode pengamatan saintifik dan praktikum di laboratorium sains sekolah.
+          </p>
+          <div class="p-2 bg-cream rounded border mb-3 small">
+            <div class="d-flex justify-content-between text-secondary mb-1"><span>Beban Belajar:</span> <strong>5 JP / Minggu</strong></div>
+            <div class="d-flex justify-content-between text-secondary"><span>Asesmen:</span> <strong>Praktik &amp; Teori</strong></div>
+          </div>
+          <div class="pt-2 border-top d-flex align-items-center text-navy small fw-semibold">
+            <i class="bi bi-person-circle me-2 text-gold fs-5"></i> Dewi Kartika, S.Pd.
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapel 2 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="subject-card h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="subject-icon"><i class="bi bi-book-half"></i></div>
+            <span class="subject-kkm-badge">KKM: 75</span>
+          </div>
+          <span class="badge bg-secondary mb-2">Kode: PAI</span>
+          <h3 class="h4 fw-bold text-navy mb-2">Pendidikan Agama Islam</h3>
+          <p class="text-secondary small mb-3">
+            Pendalaman Al-Qur'an dan Hadis, Fiqih ibadah, Akidah Akhlak, serta Sejarah Peradaban Islam untuk membentuk karakter religius dan toleran.
+          </p>
+          <div class="p-2 bg-cream rounded border mb-3 small">
+            <div class="d-flex justify-content-between text-secondary mb-1"><span>Beban Belajar:</span> <strong>3 JP / Minggu</strong></div>
+            <div class="d-flex justify-content-between text-secondary"><span>Asesmen:</span> <strong>Praktik Ibadah &amp; Ujian</strong></div>
+          </div>
+          <div class="pt-2 border-top d-flex align-items-center text-navy small fw-semibold">
+            <i class="bi bi-person-circle me-2 text-gold fs-5"></i> Ahmad Fauzan, S.Pd.
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapel 3 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="subject-card h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="subject-icon"><i class="bi bi-calculator"></i></div>
+            <span class="subject-kkm-badge">KKM: 75</span>
+          </div>
+          <span class="badge bg-secondary mb-2">Kode: MTK</span>
+          <h3 class="h4 fw-bold text-navy mb-2">Matematika</h3>
+          <p class="text-secondary small mb-3">
+            Pengembangan penalaran nalar logis, persamaan aljabar, geometri bangun ruang, analisis data statistik, dan penyelesaian soal-soal HOTS.
+          </p>
+          <div class="p-2 bg-cream rounded border mb-3 small">
+            <div class="d-flex justify-content-between text-secondary mb-1"><span>Beban Belajar:</span> <strong>5 JP / Minggu</strong></div>
+            <div class="d-flex justify-content-between text-secondary"><span>Asesmen:</span> <strong>Tugas, UTS &amp; UAS</strong></div>
+          </div>
+          <div class="pt-2 border-top d-flex align-items-center text-navy small fw-semibold">
+            <i class="bi bi-person-circle me-2 text-gold fs-5"></i> Budi Santoso, M.Pd.
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapel 4 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="subject-card h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="subject-icon"><i class="bi bi-chat-quote"></i></div>
+            <span class="subject-kkm-badge">KKM: 75</span>
+          </div>
+          <span class="badge bg-secondary mb-2">Kode: BIN</span>
+          <h3 class="h4 fw-bold text-navy mb-2">Bahasa Indonesia</h3>
+          <p class="text-secondary small mb-3">
+            Penguasaan literasi membaca dan menulis naskah, penyusunan teks narasi, deskripsi, eksposisi, apresiasi puisi, serta tata bahasa resmi Indonesia.
+          </p>
+          <div class="p-2 bg-cream rounded border mb-3 small">
+            <div class="d-flex justify-content-between text-secondary mb-1"><span>Beban Belajar:</span> <strong>6 JP / Minggu</strong></div>
+            <div class="d-flex justify-content-between text-secondary"><span>Asesmen:</span> <strong>Karya Tulis &amp; Ujian</strong></div>
+          </div>
+          <div class="pt-2 border-top d-flex align-items-center text-navy small fw-semibold">
+            <i class="bi bi-person-circle me-2 text-gold fs-5"></i> Siti Rahmawati, S.Pd.
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapel 5 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="subject-card h-100">
+          <div class="d-flex justify-content-between align-items-start mb-3">
+            <div class="subject-icon"><i class="bi bi-translate"></i></div>
+            <span class="subject-kkm-badge">KKM: 70</span>
+          </div>
+          <span class="badge bg-secondary mb-2">Kode: ING</span>
+          <h3 class="h4 fw-bold text-navy mb-2">Bahasa Inggris</h3>
+          <p class="text-secondary small mb-3">
+            Penguasaan komunikasi internasional 4 aspek: Reading comprehension, Listening exercise, English speaking conversation, dan Essay writing.
+          </p>
+          <div class="p-2 bg-cream rounded border mb-3 small">
+            <div class="d-flex justify-content-between text-secondary mb-1"><span>Beban Belajar:</span> <strong>4 JP / Minggu</strong></div>
+            <div class="d-flex justify-content-between text-secondary"><span>Asesmen:</span> <strong>Listening &amp; Speaking Test</strong></div>
+          </div>
+          <div class="pt-2 border-top d-flex align-items-center text-navy small fw-semibold">
+            <i class="bi bi-person-circle me-2 text-gold fs-5"></i> Eko Prasetyo, S.Pd.
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapel 6: PJOK -->
+        <div class="col-md-6 col-lg-4">
+          <div class="subject-card h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <div class="subject-icon"><i class="bi bi-activity"></i></div>
+              <span class="subject-kkm-badge">KKM: 75</span>
+            </div>
+            <span class="badge bg-secondary mb-2">Kode: PJOK</span>
+            <h3 class="h4 fw-bold text-navy mb-2">Pendidikan Jasmani, Olahraga, dan Kesehatan</h3>
+            <p class="text-secondary small mb-3">Mengembangkan kebugaran jasmani, keterampilan gerak, sportivitas, keselamatan, dan pola hidup sehat.</p>
+            <div class="p-2 bg-cream rounded border mb-3 small">
+              <div class="d-flex justify-content-between text-secondary mb-1"><span>Beban Belajar:</span> <strong>3 JP / Minggu</strong></div>
+              <div class="d-flex justify-content-between text-secondary"><span>Asesmen:</span> <strong>Praktik &amp; Teori</strong></div>
+            </div>
+            <div class="pt-2 border-top d-flex align-items-center text-navy small fw-semibold">
+              <i class="bi bi-person-circle me-2 text-gold fs-5"></i> Rina Marlina, S.Pd.
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h6>SMP Negeri 2 Harapan Bangsa</h6>
+        <p class="small mb-3">Jl. Pendidikan No. 45, Harapan Makmur, Jawa Barat 40291.</p>
+        <div class="map-box"><i class="bi bi-geo-alt"></i> Peta lokasi sekolah</div>
+      </div>
+      <div class="col-lg-4">
+        <h6>Tautan Cepat</h6>
+        <ul class="list-unstyled small">
+          <li class="mb-2"><a href="index.html">Beranda</a></li>
+          <li class="mb-2"><a href="profil.html">Profil SMP</a></li>
+          <li class="mb-2"><a href="kurikulum.html">Kurikulum K13</a></li>
+          <li class="mb-2"><a href="guru.html">Guru &amp; Tenaga Pendidik</a></li>
+          <li class="mb-2"><a href="mapel.html">Mata Pelajaran</a></li>
+          <li class="mb-2"><a href="ppdb.html">Informasi PPDB</a></li>
+          <li class="mb-2"><a href="pendaftaran.html">Pendaftaran Online</a></li>
+          <li class="mb-2"><a href="berita.html">Berita &amp; Kegiatan</a></li>
+          <li class="mb-2"><a href="login.html">Login Portal Akademik</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6>Kontak</h6>
+        <ul class="list-unstyled small mb-3">
+          <li class="mb-2"><i class="bi bi-telephone me-2"></i>(022) 123-4567</li>
+          <li class="mb-2"><i class="bi bi-envelope me-2"></i>info@smpn2harapanbangsa.sch.id</li>
+          <li class="mb-2"><i class="bi bi-clock me-2"></i>Senin&ndash;Jumat, 07.00&ndash;15.00</li>
+        </ul>
+        <div>
+          <a href="#" class="social-dot"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-dot"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-dot"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom text-center">
+      &copy; 2026 SMP Negeri 2 Harapan Bangsa. Prototype tampilan &mdash; bukan situs resmi.
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app-data.js"></script>
+<script>
+  (function () {
+    var navbar = document.getElementById('mainNavbar');
+    if (navbar) {
+      window.addEventListener('scroll', function () {
+        navbar.classList.toggle('navbar-scrolled', window.scrollY > 30);
+      });
+    }
+
+    if (typeof getPortalData !== 'function') return;
+
+    var SUBJECT_META = {
+      IPA: { icon: 'bi-journal-medical', jp: '5 JP / Minggu', asesmen: 'Praktik & Teori', desc: 'Mempelajari fenomena alamiah melalui cabang Fisika, Biologi, dan Kimia dasar dengan metode pengamatan saintifik dan praktikum di laboratorium sains sekolah.' },
+      PAI: { icon: 'bi-book-half', jp: '3 JP / Minggu', asesmen: 'Praktik Ibadah & Ujian', desc: "Pendalaman Al-Qur'an dan Hadis, Fiqih ibadah, Akidah Akhlak, serta Sejarah Peradaban Islam untuk membentuk karakter religius dan toleran." },
+      MTK: { icon: 'bi-calculator', jp: '5 JP / Minggu', asesmen: 'Tugas, UTS & UAS', desc: 'Pengembangan penalaran nalar logis, persamaan aljabar, geometri bangun ruang, analisis data statistik, dan penyelesaian soal-soal HOTS.' },
+      BIN: { icon: 'bi-chat-quote', jp: '6 JP / Minggu', asesmen: 'Karya Tulis & Ujian', desc: 'Penguasaan literasi membaca dan menulis naskah, penyusunan teks narasi, deskripsi, eksposisi, apresiasi puisi, serta tata bahasa resmi Indonesia.' },
+      ING: { icon: 'bi-translate', jp: '4 JP / Minggu', asesmen: 'Listening & Speaking Test', desc: 'Penguasaan komunikasi internasional 4 aspek: Reading comprehension, Listening exercise, English speaking conversation, dan Essay writing.' },
+      PJOK: { icon: 'bi-activity', jp: '3 JP / Minggu', asesmen: 'Praktik & Teori', desc: 'Mengembangkan kebugaran jasmani, keterampilan gerak, sportivitas, keselamatan, dan pola hidup sehat.' }
+    };
+
+    function renderSubjectDirectory() {
+      var grid = document.querySelector('.section-pad .row.g-4.mb-5');
+      var titleEl = document.querySelector('.section-pad .section-title');
+      if (!grid) return;
+
+      var data = getPortalData();
+      var mapels = Array.isArray(data.mapels) ? data.mapels : [];
+      if (titleEl) titleEl.textContent = mapels.length + ' Mata Pelajaran Utama';
+
+      grid.replaceChildren();
+      mapels.forEach(function (m) {
+        var meta = SUBJECT_META[m.kode] || {
+          icon: 'bi-journal-bookmark',
+          jp: '2 - 4 JP / Minggu',
+          asesmen: 'Tugas, UTS & UAS',
+          desc: 'Pembelajaran terstruktur mengacu pada kompetensi inti dan kompetensi dasar Kurikulum 2013.'
+        };
+
+        var col = document.createElement('div');
+        col.className = 'col-md-6 col-lg-4';
+
+        var card = document.createElement('div');
+        card.className = 'subject-card h-100';
+
+        var topRow = document.createElement('div');
+        topRow.className = 'd-flex justify-content-between align-items-start mb-3';
+        var iconWrap = document.createElement('div');
+        iconWrap.className = 'subject-icon';
+        var icon = document.createElement('i');
+        icon.className = 'bi ' + meta.icon;
+        iconWrap.appendChild(icon);
+        var kkmBadge = document.createElement('span');
+        kkmBadge.className = 'subject-kkm-badge';
+        kkmBadge.textContent = 'KKM: ' + (m.kkm ?? 75);
+        topRow.append(iconWrap, kkmBadge);
+
+        var codeBadge = document.createElement('span');
+        codeBadge.className = 'badge bg-secondary mb-2';
+        codeBadge.textContent = 'Kode: ' + (m.kode || '—');
+
+        var heading = document.createElement('h3');
+        heading.className = 'h4 fw-bold text-navy mb-2';
+        heading.textContent = m.nama || 'Mata Pelajaran';
+
+        var desc = document.createElement('p');
+        desc.className = 'text-secondary small mb-3';
+        desc.textContent = meta.desc;
+
+        var infoBox = document.createElement('div');
+        infoBox.className = 'p-2 bg-cream rounded border mb-3 small';
+        var jpRow = document.createElement('div');
+        jpRow.className = 'd-flex justify-content-between text-secondary mb-1';
+        var jpLabel = document.createElement('span');
+        jpLabel.textContent = 'Beban Belajar:';
+        var jpVal = document.createElement('strong');
+        jpVal.textContent = meta.jp;
+        jpRow.append(jpLabel, jpVal);
+
+        var asRow = document.createElement('div');
+        asRow.className = 'd-flex justify-content-between text-secondary';
+        var asLabel = document.createElement('span');
+        asLabel.textContent = 'Asesmen:';
+        var asVal = document.createElement('strong');
+        asVal.textContent = meta.asesmen;
+        asRow.append(asLabel, asVal);
+        infoBox.append(jpRow, asRow);
+
+        var teacherRow = document.createElement('div');
+        teacherRow.className = 'pt-2 border-top d-flex align-items-center text-navy small fw-semibold';
+        var tIcon = document.createElement('i');
+        tIcon.className = 'bi bi-person-circle me-2 text-gold fs-5';
+        teacherRow.append(tIcon, document.createTextNode(' ' + (m.pengampu || 'Belum ditentukan')));
+
+        card.append(topRow, codeBadge, heading, desc, infoBox, teacherRow);
+        col.appendChild(card);
+        grid.appendChild(col);
+      });
+    }
+
+    renderSubjectDirectory();
+    window.addEventListener('portal-data-updated', renderSubjectDirectory);
+    window.addEventListener('storage', function (e) {
+      if (e.key === 'portal_akademik_data') renderSubjectDirectory();
+    });
+  })();
+</script>
+</body>
+</html>
